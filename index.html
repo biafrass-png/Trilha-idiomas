@@ -521,7 +521,6 @@
       <button class="tab-btn" data-tab="backup" type="button">Backup</button>
     </nav>
 
-    <!-- PAINEL & POMODORO -->
     <section id="dashboard" class="panel active">
       <div class="grid-3">
         <div class="card">
@@ -578,7 +577,6 @@
       </div>
     </section>
 
-    <!-- EXERCÍCIOS POR PILARES, NÍVEL, ESCUTA COM LIMITE DE ÁUDIO, ESCRITA, FALA & CHECKLIST B2 -->
     <section id="exercises" class="panel">
       <div class="card">
         <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:8px; margin-bottom:10px;">
@@ -643,7 +641,6 @@
       </div>
     </section>
 
-    <!-- BANCO DE CONECTORES E TRANSIÇÕES A2 -> B2 -->
     <section id="connectors" class="panel">
       <div class="card">
         <h3>Banco de Conectores e Expressões de Transição (A2 → B2)</h3>
@@ -655,7 +652,6 @@
       </div>
     </section>
 
-    <!-- TRILHA DE EXAMES POR TÓPICOS & PROGRESSO POR NÍVEL -->
     <section id="roadmap" class="panel">
       <div class="card">
         <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:8px; margin-bottom:10px;">
@@ -671,7 +667,6 @@
       </div>
     </section>
 
-    <!-- FLASHCARDS -->
     <section id="flashcards" class="panel">
       <div class="card">
         <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:10px; margin-bottom:10px;">
@@ -727,7 +722,6 @@
       </div>
     </section>
 
-    <!-- REVISÃO -->
     <section id="review" class="panel">
       <div class="card">
         <h3>Central de Revisão</h3>
@@ -739,7 +733,6 @@
       </div>
     </section>
 
-    <!-- TUTOR IA -->
     <section id="ai" class="panel">
       <div class="card">
         <h3>Tutor de Idiomas com IA</h3>
@@ -775,7 +768,6 @@
       </div>
     </section>
 
-    <!-- CADERNO DE ERROS -->
     <section id="errors" class="panel">
       <div class="card">
         <h3>Caderno de Erros</h3>
@@ -788,7 +780,6 @@
       </div>
     </section>
 
-    <!-- BACKUP -->
     <section id="backup" class="panel">
       <div class="card">
         <h3>Exportar e Importar Progresso (JSON)</h3>
@@ -805,7 +796,7 @@
   </div>
 
   <script>
-    const STORAGE_KEY = "linguapath_v9_b2_ready";
+    const STORAGE_KEY = "linguapath_v9_1_speech_fixed";
     const API_KEY_STORAGE = "linguapath_gemini_key";
     const CEFR_LEVELS = ["A1", "A2", "B1", "B2", "C1", "C2"];
     const PILLARS = ["ALL", "Ler", "Escrever", "Fala", "Escuta", "Gramática"];
@@ -1132,7 +1123,7 @@
           pillar: "Escuta",
           level: "B2",
           topic: "Simulado de Escuta (máx. 2 áudios)",
-          prompt: "Ouça (máximo 2 reproduções) e diga o que foi decidido:",
+          prompt: "Ouça (máximo de 2 reproduções) e diga o que foi decidido:",
           audioText: "Wir verschieben die Sitzung auf Freitag, damit alle teilnehmen können.",
           maxPlays: 2,
           options: ["Adiaram para sexta para todos participarem", "Cancelaram a reunião", "Anteciparam para hoje", "Mantiveram sem alterações"],
@@ -1279,7 +1270,7 @@
         chatHistory: [
           {
             role: "ai",
-            text: "Olá! Sou o teu Tutor IA do LinguaPath rumo ao B2. Tens banco de conectores A2–B2, exercícios de nuances/falsos cognatos, escuta com limite de áudio, checklist B2 e foco no pilar com mais erros."
+            text: "Olá! Sou o teu Tutor IA do LinguaPath rumo ao B2. O botão de ouvir foi ajustado para funcionar com fallback de voz e sem falha de aspas."
           }
         ],
         profiles: {
@@ -1346,6 +1337,42 @@
         const bandOk = matchesExerciseBand(ex.level, state.exerciseBand);
         return pillarOk && bandOk;
       });
+    }
+
+    function speakText(text) {
+      if (!("speechSynthesis" in window) || !text) {
+        alert("Leitura em voz alta não suportada neste navegador.");
+        return;
+      }
+      const cfg = EXAM_CONFIG[state.activeLangId] || EXAM_CONFIG.de;
+      window.speechSynthesis.cancel();
+
+      const utter = new SpeechSynthesisUtterance(String(text));
+      utter.lang = cfg.ttsLang;
+
+      const voices = window.speechSynthesis.getVoices();
+      const exactVoice = voices.find((v) => v.lang.toLowerCase() === cfg.ttsLang.toLowerCase());
+      const prefixVoice = voices.find((v) =>
+        v.lang.toLowerCase().startsWith(cfg.ttsLang.split("-")[0].toLowerCase())
+      );
+      if (exactVoice) {
+        utter.voice = exactVoice;
+      } else if (prefixVoice) {
+        utter.voice = prefixVoice;
+      }
+
+      utter.onerror = () => {
+        alert("Não foi possível reproduzir o áudio neste dispositivo/navegador.");
+      };
+
+      window.speechSynthesis.speak(utter);
+    }
+
+    if ("speechSynthesis" in window) {
+      window.speechSynthesis.getVoices();
+      window.speechSynthesis.onvoiceschanged = () => {
+        window.speechSynthesis.getVoices();
+      };
     }
 
     function renderAll() {
@@ -1475,7 +1502,6 @@
       }
       if (state.currentExerciseIndex >= list.length) state.currentExerciseIndex = 0;
       const ex = list[state.currentExerciseIndex];
-      const audioSource = ex.audioText || ex.prompt;
       const maxPlays = ex.maxPlays || null;
       const playsLeft = maxPlays ? Math.max(0, maxPlays - (state.audioPlaysUsed || 0)) : null;
 
@@ -1487,19 +1513,12 @@
               <span class="badge badge-orange">${ex.level} · ${escapeHtml(ex.topic)} · Questão ${state.currentExerciseIndex + 1}/${list.length}</span>
               ${maxPlays ? `<span class="badge">Áudios restantes: ${playsLeft}/${maxPlays}</span>` : ""}
             </div>
-            <button class="btn btn-soft" style="padding:6px 12px;" ${maxPlays && playsLeft <= 0 ? "disabled" : ""} onclick="playExerciseAudio('${escapeAttr(audioSource)}', ${maxPlays || 0})" type="button">
+            <button class="btn btn-soft" id="exerciseAudioBtn" style="padding:6px 12px;" ${maxPlays && playsLeft <= 0 ? "disabled" : ""} type="button">
               ${maxPlays ? `Ouvir áudio (${playsLeft} rest.)` : "Ouvir áudio"}
             </button>
           </div>
           <div class="exercise-prompt">${escapeHtml(ex.prompt)}</div>
-          <div class="options-grid">
-            ${ex.options
-              .map(
-                (opt) =>
-                  `<button class="option-btn ${state.selectedOption === opt ? "selected" : ""}" onclick="selectExerciseOption('${escapeAttr(opt)}')" type="button">${escapeHtml(opt)}</button>`
-              )
-              .join("")}
-          </div>
+          <div class="options-grid" id="exerciseOptionsGrid"></div>
           ${
             state.exerciseFeedback
               ? `<div class="feedback-banner ${state.exerciseFeedback.ok ? "feedback-ok" : "feedback-err"}">${escapeHtml(state.exerciseFeedback.text)}</div>`
@@ -1511,6 +1530,23 @@
           </div>
         </div>
       `;
+
+      const audioBtn = document.getElementById("exerciseAudioBtn");
+      if (audioBtn) {
+        audioBtn.addEventListener("click", () => {
+          playExerciseAudio(ex.audioText || ex.prompt, maxPlays || 0);
+        });
+      }
+
+      const optsGrid = document.getElementById("exerciseOptionsGrid");
+      ex.options.forEach((opt) => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = `option-btn ${state.selectedOption === opt ? "selected" : ""}`;
+        btn.textContent = opt;
+        btn.addEventListener("click", () => selectExerciseOption(opt));
+        optsGrid.appendChild(btn);
+      });
     }
 
     function renderWordCounter(profile) {
@@ -1548,26 +1584,46 @@
           ? bank
           : bank.filter((c) => c.cat === state.connectorCategory);
 
-      document.getElementById("connectorsList").innerHTML = filtered
-        .map(
-          (item) => `
-          <div class="list-item">
-            <div style="flex:1;">
-              <span class="badge">${escapeHtml(item.level)}</span>
-              <span class="badge badge-orange">${escapeHtml(item.cat)}</span>
-              <div style="margin-top:5px;">
-                <strong>${escapeHtml(item.phrase)}</strong>
-                <span class="stat-sub"> — ${escapeHtml(item.meaning)}</span>
-              </div>
-              <div class="flashcard-example">"${escapeHtml(item.example)}"</div>
+      const container = document.getElementById("connectorsList");
+      container.innerHTML = "";
+
+      filtered.forEach((item) => {
+        const row = document.createElement("div");
+        row.className = "list-item";
+        row.innerHTML = `
+          <div style="flex:1;">
+            <span class="badge">${escapeHtml(item.level)}</span>
+            <span class="badge badge-orange">${escapeHtml(item.cat)}</span>
+            <div style="margin-top:5px;">
+              <strong>${escapeHtml(item.phrase)}</strong>
+              <span class="stat-sub"> — ${escapeHtml(item.meaning)}</span>
             </div>
-            <div style="display:flex;flex-direction:column;gap:6px;">
-              <button class="btn btn-soft" style="padding:5px 10px;" onclick="speakText('${escapeAttr(item.example)}')" type="button">Ouvir</button>
-              <button class="btn btn-primary" style="padding:5px 10px;" onclick="addConnectorToFlashcards('${escapeAttr(item.phrase)}', '${escapeAttr(item.meaning)}', '${escapeAttr(item.example)}')" type="button">+Flashcard</button>
-            </div>
-          </div>`
-        )
-        .join("");
+            <div class="flashcard-example">"${escapeHtml(item.example)}"</div>
+          </div>
+          <div class="conn-actions" style="display:flex;flex-direction:column;gap:6px;"></div>
+        `;
+        const actions = row.querySelector(".conn-actions");
+
+        const listenBtn = document.createElement("button");
+        listenBtn.type = "button";
+        listenBtn.className = "btn btn-soft";
+        listenBtn.style.padding = "5px 10px";
+        listenBtn.textContent = "Ouvir";
+        listenBtn.addEventListener("click", () => speakText(item.example));
+
+        const cardBtn = document.createElement("button");
+        cardBtn.type = "button";
+        cardBtn.className = "btn btn-primary";
+        cardBtn.style.padding = "5px 10px";
+        cardBtn.textContent = "+Flashcard";
+        cardBtn.addEventListener("click", () =>
+          addConnectorToFlashcards(item.phrase, item.meaning, item.example)
+        );
+
+        actions.appendChild(listenBtn);
+        actions.appendChild(cardBtn);
+        container.appendChild(row);
+      });
     }
 
     function renderRoadmap(profile) {
@@ -1665,13 +1721,38 @@
                 : `<div class="stat-sub">Toque em "Mostrar resposta" para ver a tradução e o exemplo</div>`
             }
           </div>
-          <div class="form-row">
-            <button class="btn btn-soft" onclick="speakText('${escapeAttr(card.front)}')" type="button">Ouvir</button>
-            <button class="btn btn-soft" onclick="flipCard()" type="button">${state.showCardBack ? "Ocultar" : "Mostrar resposta"}</button>
-            <button class="btn btn-primary" onclick="reviewCard('${card.id}', true)" type="button">Acertei (+intervalo)</button>
-            <button class="btn btn-danger" onclick="reviewCard('${card.id}', false)" type="button">Revisar de novo</button>
-          </div>
+          <div class="form-row" id="flashcardActionsRow"></div>
         `;
+
+        const actionsRow = document.getElementById("flashcardActionsRow");
+        const listenCardBtn = document.createElement("button");
+        listenCardBtn.type = "button";
+        listenCardBtn.className = "btn btn-soft";
+        listenCardBtn.textContent = "Ouvir";
+        listenCardBtn.addEventListener("click", () => speakText(card.front));
+
+        const flipBtn = document.createElement("button");
+        flipBtn.type = "button";
+        flipBtn.className = "btn btn-soft";
+        flipBtn.textContent = state.showCardBack ? "Ocultar" : "Mostrar resposta";
+        flipBtn.addEventListener("click", () => flipCard());
+
+        const knewBtn = document.createElement("button");
+        knewBtn.type = "button";
+        knewBtn.className = "btn btn-primary";
+        knewBtn.textContent = "Acertei (+intervalo)";
+        knewBtn.addEventListener("click", () => reviewCard(card.id, true));
+
+        const againBtn = document.createElement("button");
+        againBtn.type = "button";
+        againBtn.className = "btn btn-danger";
+        againBtn.textContent = "Revisar de novo";
+        againBtn.addEventListener("click", () => reviewCard(card.id, false));
+
+        actionsRow.appendChild(listenCardBtn);
+        actionsRow.appendChild(flipBtn);
+        actionsRow.appendChild(knewBtn);
+        actionsRow.appendChild(againBtn);
       }
 
       const dq = (state.deckSearch || "").trim().toLowerCase();
@@ -1803,19 +1884,6 @@
         .replace(/</g, "&lt;")
         .replace(/>/g, "&gt;")
         .replace(/"/g, "&quot;");
-    }
-
-    function escapeAttr(str) {
-      return String(str).replace(/'/g, "\\'").replace(/"/g, "&quot;");
-    }
-
-    function speakText(text) {
-      if (!("speechSynthesis" in window)) return;
-      const cfg = EXAM_CONFIG[state.activeLangId] || EXAM_CONFIG.de;
-      const utter = new SpeechSynthesisUtterance(text);
-      utter.lang = cfg.ttsLang;
-      window.speechSynthesis.cancel();
-      window.speechSynthesis.speak(utter);
     }
 
     function expandVocabularyBatch() {
