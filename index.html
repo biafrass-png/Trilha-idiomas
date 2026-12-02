@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>LinguaPath — Trilha de Idiomas, Flashcards & Tutor IA</title>
+  <title>LinguaPath — Exercícios, Trilha de Exames, Flashcards & Tutor IA</title>
   <style>
     :root {
       --bg-cream: #fff7f4;
@@ -38,7 +38,7 @@
     }
 
     .app-shell {
-      max-width: 1020px;
+      max-width: 1040px;
       margin: 0 auto;
     }
 
@@ -241,7 +241,7 @@
       justify-content: space-between;
       align-items: center;
       gap: 10px;
-      padding: 10px 12px;
+      padding: 11px 13px;
       border-radius: var(--radius-sm);
       background: var(--bg-cream);
       border: 1px solid #fbe0e9;
@@ -296,11 +296,15 @@
       flex: 1 1 140px;
     }
 
-    .flashcard {
+    .flashcard, .exercise-box {
       background: linear-gradient(145deg, #fff0f5, #fff5ec);
       border: 2px solid var(--border-soft);
       border-radius: var(--radius-lg);
-      padding: 24px 18px;
+      padding: 22px 18px;
+      margin-bottom: 12px;
+    }
+
+    .flashcard {
       text-align: center;
       min-height: 175px;
       display: flex;
@@ -308,7 +312,6 @@
       justify-content: center;
       align-items: center;
       gap: 8px;
-      margin-bottom: 12px;
     }
 
     .flashcard-front {
@@ -328,6 +331,58 @@
       color: var(--text-muted);
       font-style: italic;
       margin-top: 4px;
+    }
+
+    .exercise-prompt {
+      font-size: 1.08rem;
+      font-weight: 700;
+      color: var(--text-main);
+      margin: 10px 0 12px;
+      line-height: 1.45;
+    }
+
+    .options-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+
+    .option-btn {
+      text-align: left;
+      padding: 10px 12px;
+      border-radius: var(--radius-sm);
+      border: 1.5px solid var(--border-soft);
+      background: #fff;
+      color: var(--text-main);
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .option-btn.selected {
+      background: var(--bg-soft-pink);
+      border-color: var(--pink-primary);
+      color: var(--pink-dark);
+    }
+
+    .feedback-banner {
+      padding: 10px 12px;
+      border-radius: var(--radius-sm);
+      font-size: 0.9rem;
+      font-weight: 600;
+      margin-bottom: 12px;
+    }
+
+    .feedback-ok {
+      background: #e7f9ee;
+      color: #166534;
+      border: 1px solid #86efac;
+    }
+
+    .feedback-err {
+      background: #ffe4e8;
+      color: #9f1239;
+      border: 1px solid #fda4af;
     }
 
     .cefr-pills {
@@ -406,15 +461,15 @@
     <header class="hero">
       <div>
         <h1>LinguaPath</h1>
-        <p>Trilha CEFR (A1–C2), Flashcards infinitos e Tutor de IA</p>
+        <p>Exercícios interativos, Trilha de Exames, Flashcards infinitos &amp; Tutor IA</p>
       </div>
       <div class="hero-controls">
         <select id="langSelect" aria-label="Idioma">
-          <option value="de">Alemão (Deutsch)</option>
-          <option value="en">Inglês (English)</option>
-          <option value="es">Espanhol (Español)</option>
-          <option value="fr">Francês (Français)</option>
-          <option value="it">Italiano (Italiano)</option>
+          <option value="de">Alemão · Goethe-Zertifikat</option>
+          <option value="en">Inglês · TOEFL</option>
+          <option value="es">Espanhol · DELE</option>
+          <option value="fr">Francês · DELF / DALF</option>
+          <option value="it">Italiano · CILS / CELI</option>
         </select>
         <select id="levelSelect" aria-label="Nível CEFR">
           <option value="A1">A1</option>
@@ -430,13 +485,15 @@
 
     <nav class="tabs" role="tablist">
       <button class="tab-btn active" data-tab="dashboard" type="button">Painel &amp; Pomodoro</button>
+      <button class="tab-btn" data-tab="exercises" type="button">Exercícios</button>
+      <button class="tab-btn" data-tab="roadmap" type="button">Trilha de Exames</button>
       <button class="tab-btn" data-tab="flashcards" type="button">Flashcards &amp; Expansão</button>
       <button class="tab-btn" data-tab="ai" type="button">Tutor IA</button>
-      <button class="tab-btn" data-tab="roadmap" type="button">Trilha CEFR &amp; Exames</button>
       <button class="tab-btn" data-tab="errors" type="button">Caderno de Erros</button>
       <button class="tab-btn" data-tab="backup" type="button">Backup</button>
     </nav>
 
+    <!-- PAINEL & POMODORO -->
     <section id="dashboard" class="panel active">
       <div class="grid-3">
         <div class="card">
@@ -453,9 +510,9 @@
           </div>
         </div>
         <div class="card">
-          <div class="stat-sub">Módulos &amp; Baralho</div>
+          <div class="stat-sub">Exercícios &amp; Módulos</div>
           <div class="stat-value" id="completedModulesStat">0 / 18</div>
-          <div class="stat-sub" id="activeProfileSummary">Alemão · Nível A1 · 0 cartões revisados</div>
+          <div class="stat-sub" id="activeProfileSummary">0 acertos · Alemão · Goethe-Zertifikat · A1</div>
         </div>
       </div>
 
@@ -480,7 +537,7 @@
         <div class="card">
           <h3>Hábitos diários</h3>
           <div class="form-row">
-            <input type="text" id="newHabitInput" placeholder="Novo hábito (ex.: Revisar 15 flashcards)" />
+            <input type="text" id="newHabitInput" placeholder="Novo hábito (ex.: Resolver 5 exercícios)" />
             <button class="btn btn-primary" id="addHabitBtn" type="button">Adicionar</button>
           </div>
           <div id="habitsList"></div>
@@ -488,6 +545,33 @@
       </div>
     </section>
 
+    <!-- EXERCÍCIOS INTERATIVOS -->
+    <section id="exercises" class="panel">
+      <div class="card">
+        <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:8px; margin-bottom:10px;">
+          <div>
+            <h3>Prática Guiada de Exercícios</h3>
+            <div class="stat-sub" id="exerciseScoreSummary">Acertos: 0 · Tentativas: 0</div>
+          </div>
+          <button class="btn btn-orange" id="generateMoreExercisesBtn" type="button">+5 Exercícios Novos</button>
+        </div>
+        <div id="exerciseStage"></div>
+      </div>
+    </section>
+
+    <!-- TRILHA DE EXAMES -->
+    <section id="roadmap" class="panel">
+      <div class="card">
+        <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:8px; margin-bottom:10px;">
+          <h3 id="examRoadmapTitle">Trilha de Exame</h3>
+          <span class="badge badge-orange" id="examBadgeName">Goethe-Zertifikat</span>
+        </div>
+        <div class="cefr-pills" id="cefrFilterPills"></div>
+        <div id="modulesList"></div>
+      </div>
+    </section>
+
+    <!-- FLASHCARDS & EXPANSÃO INFINITA -->
     <section id="flashcards" class="panel">
       <div class="card">
         <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:10px; margin-bottom:10px;">
@@ -540,42 +624,36 @@
       </div>
     </section>
 
+    <!-- TUTOR IA -->
     <section id="ai" class="panel">
       <div class="card">
         <h3>Tutor de Idiomas com IA</h3>
         <p class="stat-sub" style="margin-bottom:10px;">
-          Peça explicações gramaticais, frases de exemplo, correção de textos ou novos pacotes de vocabulário. Funciona no modo inteligente integrado ou conectado à sua chave de API do <strong>Google Gemini</strong>.
+          Peça explicações gramaticais, frases de exemplo para o exame, correção de textos ou novos pacotes de vocabulário. Funciona no modo inteligente integrado ou conectado à sua chave de API do <strong>Google Gemini</strong>.
         </p>
         <div class="form-row">
           <input type="password" id="geminiApiKeyInput" placeholder="Chave API Google Gemini (opcional — salva só no seu navegador)" />
           <button class="btn btn-soft" id="saveApiKeyBtn" type="button">Guardar Chave</button>
         </div>
         <div class="cefr-pills">
-          <button class="pill" type="button" onclick="quickAiPrompt('Explique um ponto gramatical importante deste nível com 3 exemplos.')">Explicar gramática</button>
-          <button class="pill" type="button" onclick="quickAiPrompt('Crie 5 frases úteis para conversação e exames neste nível.')">Frases para exame</button>
+          <button class="pill" type="button" onclick="quickAiPrompt('Explique um ponto gramatical essencial para este exame e nível com 3 exemplos.')">Gramática do exame</button>
+          <button class="pill" type="button" onclick="quickAiPrompt('Crie 5 frases modelo para escrita e fala neste exame e nível.')">Frases modelo</button>
           <button class="pill" type="button" onclick="quickAiPrompt('Gere 5 palavras novas com tradução e exemplo para eu estudar.')">Sugerir +5 palavras</button>
         </div>
         <div class="chat-box" id="aiChatBox"></div>
         <div class="form-row">
-          <input type="text" id="aiPromptInput" placeholder="Escreva a sua dúvida, frase para corrigir ou tema de vocabulário..." />
+          <input type="text" id="aiPromptInput" placeholder="Escreva a sua dúvida, redação para corrigir ou tema de exame..." />
           <button class="btn btn-primary" id="sendAiBtn" type="button">Enviar</button>
         </div>
       </div>
     </section>
 
-    <section id="roadmap" class="panel">
-      <div class="card">
-        <h3>Trilha CEFR (A1–C2) &amp; Preparação para Exames</h3>
-        <div class="cefr-pills" id="cefrFilterPills"></div>
-        <div id="modulesList"></div>
-      </div>
-    </section>
-
+    <!-- CADERNO DE ERROS -->
     <section id="errors" class="panel">
       <div class="card">
         <h3>Caderno de Erros &amp; Revisão</h3>
         <div class="form-row">
-          <input type="text" id="errTopicInput" placeholder="Tema (ex.: casos, preposições, falso cognato)" />
+          <input type="text" id="errTopicInput" placeholder="Tema (ex.: Exercício, Lesen, gramática)" />
           <input type="text" id="errDetailInput" placeholder="O que errou e como corrigir" />
           <button class="btn btn-primary" id="addErrorBtn" type="button">Registrar</button>
         </div>
@@ -583,6 +661,7 @@
       </div>
     </section>
 
+    <!-- BACKUP -->
     <section id="backup" class="panel">
       <div class="card">
         <h3>Exportar e Importar Progresso (JSON)</h3>
@@ -599,114 +678,204 @@
   </div>
 
   <script>
-    const STORAGE_KEY = "linguapath_ai_v2";
+    const STORAGE_KEY = "linguapath_exercises_v4";
     const API_KEY_STORAGE = "linguapath_gemini_key";
     const CEFR_LEVELS = ["A1", "A2", "B1", "B2", "C1", "C2"];
-    const LANG_NAMES = {
-      de: "Alemão",
-      en: "Inglês",
-      es: "Espanhol",
-      fr: "Francês",
-      it: "Italiano"
+
+    const EXAM_CONFIG = {
+      de: {
+        langName: "Alemão",
+        examName: "Goethe-Zertifikat",
+        ttsLang: "de-DE",
+        sections: [
+          { skill: "Lesen & Grammatik", focus: "Leitura de textos, conectores e estruturas essenciais" },
+          { skill: "Hören & Schreiben", focus: "Compreensão auditiva e redação estruturada" },
+          { skill: "Sprechen & Prüfung", focus: "Expressão oral, argumentação e simulado de prova" }
+        ]
+      },
+      en: {
+        langName: "Inglês",
+        examName: "TOEFL",
+        ttsLang: "en-US",
+        sections: [
+          { skill: "Reading & Vocabulary", focus: "Leitura acadêmica, inferência e vocabulário-chave" },
+          { skill: "Listening & Integrated Tasks", focus: "Compreensão de aulas/diálogos e síntese de ideias" },
+          { skill: "Speaking & Writing", focus: "Resposta oral estruturada e redação do exame" }
+        ]
+      },
+      es: {
+        langName: "Espanhol",
+        examName: "DELE",
+        ttsLang: "es-ES",
+        sections: [
+          { skill: "Comprensión de lectura", focus: "Leitura, conectores e uso da língua" },
+          { skill: "Comprensión auditiva & Expresión escrita", focus: "Escuta e produção escrita no padrão DELE" },
+          { skill: "Expresión e interacción orales", focus: "Diálogo, monólogo e simulação de prova" }
+        ]
+      },
+      fr: {
+        langName: "Francês",
+        examName: "DELF / DALF",
+        ttsLang: "fr-FR",
+        sections: [
+          { skill: "Compréhension écrite", focus: "Leitura, gramática e vocabulário contextualizado" },
+          { skill: "Compréhension orale & Production écrite", focus: "Escuta e redação formal/argumentativa" },
+          { skill: "Production orale", focus: "Exposição oral, debate e preparação para a banca" }
+        ]
+      },
+      it: {
+        langName: "Italiano",
+        examName: "CILS / CELI",
+        ttsLang: "it-IT",
+        sections: [
+          { skill: "Comprensione della lettura", focus: "Leitura, strutture grammaticali e lessico" },
+          { skill: "Ascolto & Produzione scritta", focus: "Compreensão auditiva e scrittura guidata/libera" },
+          { skill: "Produzione orale", focus: "Interazione orale e simulazione d'esame" }
+        ]
+      }
+    };
+
+    const STARTER_EXERCISES = {
+      de: [
+        {
+          level: "B1",
+          topic: "Konnektoren",
+          prompt: "Complete: '___ es stark regnet, gehen wir spazieren.'",
+          options: ["Obwohl", "Weil", "Damit", "Als"],
+          answer: "Obwohl",
+          explanation: "'Obwohl' expressa concessão ('embora')."
+        },
+        {
+          level: "B2",
+          topic: "Funktionsverbgefüge",
+          prompt: "Qual expressão significa 'levar em consideração'?",
+          options: ["in Kauf nehmen", "in Betracht ziehen", "Abschied nehmen", "Hilfe leisten"],
+          answer: "in Betracht ziehen",
+          explanation: "'In Betracht ziehen' significa considerar/avaliar."
+        }
+      ],
+      en: [
+        {
+          level: "B1",
+          topic: "Linking Words",
+          prompt: "Choose the best connector: 'The study was challenging; ___, the results were clear.'",
+          options: ["nevertheless", "because", "unless", "whereas"],
+          answer: "nevertheless",
+          explanation: "'Nevertheless' introduces a contrast ('no entanto')."
+        },
+        {
+          level: "B2",
+          topic: "Academic Collocations",
+          prompt: "Complete: 'Researchers need to ___ the impact of early intervention.'",
+          options: ["evaluate", "forget", "borrow", "cancel"],
+          answer: "evaluate",
+          explanation: "'Evaluate the impact' é uma colocação frequente em textos acadêmicos do TOEFL."
+        }
+      ],
+      es: [
+        {
+          level: "B1",
+          topic: "Conectores",
+          prompt: "Elige la opción correcta: 'Es una tarea exigente; ___, muy útil.'",
+          options: ["sin embargo", "porque", "mientras", "apenas"],
+          answer: "sin embargo",
+          explanation: "'Sin embargo' equivale a 'no entanto'."
+        }
+      ],
+      fr: [
+        {
+          level: "B1",
+          topic: "Connecteurs",
+          prompt: "Complétez : 'C'est difficile ; ___, c'est tout à fait faisable.'",
+          options: ["cependant", "parce que", "pendant", "sans"],
+          answer: "cependant",
+          explanation: "'Cependant' significa 'no entanto'."
+        }
+      ],
+      it: [
+        {
+          level: "B1",
+          topic: "Connettivi",
+          prompt: "Completa: 'Il percorso è lungo; ___, molto formativo.'",
+          options: ["tuttavia", "poiché", "mentre", "senza"],
+          answer: "tuttavia",
+          explanation: "'Tuttavia' significa 'todavia / no entanto'."
+        }
+      ]
     };
 
     const STARTER_VOCAB = {
       de: [
         { level: "A1", front: "die Entscheidung", back: "a decisão", example: "Das ist eine wichtige Entscheidung." },
-        { level: "A1", front: "verstehen", back: "entender / compreender", example: "Ich verstehe die Frage gut." },
-        { level: "A2", front: "sich gewöhnen an", back: "acostumar-se com", example: "Ich gewöhne mich langsam an das Wetter." },
-        { level: "A2", front: "die Erfahrung", back: "a experiência", example: "Sie hat viel Erfahrung in diesem Bereich." },
         { level: "B1", front: "berücksichtigen", back: "levar em consideração", example: "Wir müssen alle Faktoren berücksichtigen." },
-        { level: "B1", front: "obwohl", back: "embora / apesar de", example: "Obwohl es regnet, gehen wir spazieren." },
         { level: "B2", front: "sich auseinandersetzen mit", back: "lidar profundamente / debruçar-se sobre", example: "Man muss sich kritisch mit dem Thema auseinandersetzen." },
-        { level: "B2", front: "in Kauf nehmen", back: "aceitar um inconveniente / assumir risco", example: "Für den Erfolg nimmt er lange Arbeitszeiten in Kauf." },
-        { level: "C1", front: "beeinträchtigen", back: "prejudicar / afetar negativamente", example: "Stress kann die Konzentration stark beeinträchtigen." },
-        { level: "C2", front: "unumgänglich", back: "inevitável / indispensável", example: "Eine Reform des Systems ist unumgänglich." }
+        { level: "C1", front: "beeinträchtigen", back: "prejudicar / afetar negativamente", example: "Stress kann die Konzentration stark beeinträchtigen." }
       ],
       en: [
         { level: "A1", front: "to improve", back: "melhorar", example: "I practice every day to improve my English." },
-        { level: "A2", front: "to figure out", back: "descobrir / resolver", example: "We need to figure out the best solution." },
         { level: "B1", front: "nevertheless", back: "no entanto / apesar disso", example: "The task was hard; nevertheless, she finished it." },
         { level: "B2", front: "to take into account", back: "levar em consideração", example: "Please take the deadline into account." },
-        { level: "C1", front: "to mitigate", back: "atenuar / mitigar", example: "Clear planning helps mitigate risks." },
-        { level: "C2", front: "ubiquitous", back: "onipresente", example: "Smartphones have become ubiquitous in daily life." }
+        { level: "C1", front: "to mitigate", back: "atenuar / mitigar", example: "Clear planning helps mitigate risks." }
       ],
       es: [
         { level: "A1", front: "lograr", back: "conseguir / alcançar", example: "Con constancia vas a lograr tu meta." },
-        { level: "B1", front: "sin embargo", back: "no entanto", example: "Es difícil; sin embargo, vale la pena." },
-        { level: "B2", front: "llevar a cabo", back: "realizar / executar", example: "Van a llevar a cabo un nuevo proyecto." }
+        { level: "B1", front: "sin embargo", back: "no entanto", example: "Es difícil; sin embargo, vale la pena." }
       ],
       fr: [
         { level: "A1", front: "améliorer", back: "melhorar", example: "Je veux améliorer mon niveau de français." },
-        { level: "B1", front: "cependant", back: "no entanto", example: "C'est complexe, cependant très intéressant." },
-        { level: "B2", front: "mettre en œuvre", back: "implementar / pôr em prática", example: "Il faut mettre en œuvre cette stratégie." }
+        { level: "B1", front: "cependant", back: "no entanto", example: "C'est complexe, cependant très intéressant." }
       ],
       it: [
         { level: "A1", front: "migliorare", back: "melhorar", example: "Studio ogni giorno per migliorare." },
-        { level: "B1", front: "tuttavia", back: "todavia / no entanto", example: "È impegnativo, tuttavia molto utile." },
-        { level: "B2", front: "prendere in considerazione", back: "levar em consideração", example: "Dobbiamo prendere in considerazione ogni opzione." }
+        { level: "B1", front: "tuttavia", back: "todavia / no entanto", example: "È impegnativo, tuttavia molto utile." }
       ]
     };
 
     const EXPANSION_POOL = {
       de: [
-        { level: "A1", front: "die Gelegenheit", back: "a oportunidade", example: "Das ist eine gute Gelegenheit zum Üben." },
-        { level: "A1", front: "empfehlen", back: "recomendar", example: "Kannst du mir ein gutes Buch empfehlen?" },
         { level: "A2", front: "vermeiden", back: "evitar", example: "Wir sollten diesen Fehler vermeiden." },
-        { level: "A2", front: "der Unterschied", back: "a diferença", example: "Kennst du den Unterschied zwischen beiden Wörtern?" },
         { level: "B1", front: "voraussetzen", back: "pressupor / exigir", example: "Diese Stelle setzt gute Sprachkenntnisse voraus." },
-        { level: "B1", front: "zur Verfügung stehen", back: "estar à disposição", example: "Bei Fragen stehe ich Ihnen gerne zur Verfügung." },
-        { level: "B2", front: "hervorheben", back: "destacar / enfatizar", example: "Der Bericht hebt die wichtigsten Ergebnisse hervor." },
-        { level: "B2", front: "in Frage stellen", back: "questionar / pôr em dúvida", example: "Niemand stellt seine Kompetenz in Frage." },
         { level: "B2", front: "bewältigen", back: "superar / dar conta de", example: "Gemeinsam können wir diese Aufgabe bewältigen." },
-        { level: "C1", front: "gewährleisten", back: "garantir / assegurar", example: "Neue Regeln sollen die Qualität gewährleisten." },
-        { level: "C1", front: "nachvollziehbar", back: "compreensível / plausível", example: "Deine Argumentation ist absolut nachvollziehbar." },
-        { level: "C2", front: "wegweisend", back: "pioneiro / decisivo", example: "Diese Studie gilt als wegweisend in der Forschung." }
+        { level: "C2", front: "unumgänglich", back: "inevitável / indispensável", example: "Eine Reform des Systems ist unumgänglich." }
       ],
       en: [
-        { level: "A1", front: "reliable", back: "confiável", example: "She is a very reliable colleague." },
-        { level: "A2", front: "to postpone", back: "adiar", example: "We had to postpone the meeting." },
-        { level: "B1", front: "on the other hand", back: "por outro lado", example: "It is expensive; on the other hand, it lasts years." },
+        { level: "A2", front: "to figure out", back: "descobrir / resolver", example: "We need to figure out the best solution." },
         { level: "B2", front: "to address an issue", back: "abordar / resolver um problema", example: "We must address this issue immediately." },
-        { level: "C1", front: "compelling", back: "convincente / envolvente", example: "She presented a compelling argument." },
-        { level: "C2", front: "nuanced", back: "cheio de nuances / sutil", example: "His analysis was remarkably nuanced." }
+        { level: "C2", front: "ubiquitous", back: "onipresente", example: "Smartphones have become ubiquitous in daily life." }
       ],
       es: [
-        { level: "A2", front: "darse cuenta de", back: "perceber / dar-se conta", example: "Me di cuenta del error enseguida." },
-        { level: "B1", front: "a pesar de que", back: "apesar de que", example: "Salió a correr a pesar de que hacía frío." },
-        { level: "B2", front: "imprescindible", back: "indispensável", example: "La práctica diaria es imprescindible." }
+        { level: "B2", front: "llevar a cabo", back: "realizar / executar", example: "Van a llevar a cabo un nuevo proyecto." }
       ],
       fr: [
-        { level: "A2", front: "se rendre compte", back: "perceber", example: "Je me suis rendu compte de la situation." },
-        { level: "B1", front: "en revanche", back: "por outro lado", example: "Le trajet est long ; en revanche, il est direct." },
-        { level: "B2", front: "incontournable", back: "indispensável / incontornável", example: "C'est une étape incontournable." }
+        { level: "B2", front: "mettre en œuvre", back: "implementar / pôr em prática", example: "Il faut mettre en œuvre cette stratégie." }
       ],
       it: [
-        { level: "A2", front: "rendersi conto", back: "perceber", example: "Mi sono reso conto dell'importanza dello studio." },
-        { level: "B1", front: "nonostante", back: "apesar de", example: "Nonostante la stanchezza, ha continuato." },
-        { level: "B2", front: "fondamentale", back: "fundamental", example: "La costanza è fondamentale per imparare." }
+        { level: "B2", front: "prendere in considerazione", back: "levar em consideração", example: "Dobbiamo prendere in considerazione ogni opzione." }
       ]
     };
 
-    function createFreshModules() {
-      const baseTopics = [
-        { title: "Fundamentos, estruturas essenciais e vocabulário base", kind: "CEFR" },
-        { title: "Gramática aplicada, conectores e produção escrita", kind: "CEFR" },
-        { title: "Compreensão auditiva, leitura e simulado de exame", kind: "Exame" }
-      ];
+    function createExamModules(langId) {
+      const cfg = EXAM_CONFIG[langId] || EXAM_CONFIG.de;
       const list = [];
       CEFR_LEVELS.forEach((lvl) => {
-        baseTopics.forEach((t, idx) => {
+        cfg.sections.forEach((sec, idx) => {
           list.push({
-            id: `${lvl}-${idx + 1}`,
+            id: `${langId}-${lvl}-${idx + 1}`,
             level: lvl,
-            title: `${lvl} · ${t.title}`,
-            kind: t.kind,
+            title: `${cfg.examName} ${lvl} · ${sec.skill} — ${sec.focus}`,
+            kind: cfg.examName,
             completed: false
           });
         });
       });
       return list;
+    }
+
+    function buildInitialExercises(langId) {
+      return (STARTER_EXERCISES[langId] || []).map((ex, i) => ({
+        id: `${langId}-ex-${i}`,
+        ...ex
+      }));
     }
 
     function buildInitialDeck(langId) {
@@ -729,7 +898,10 @@
         todayMinutes: 0,
         dailyGoalMinutes: 30,
         habits: [],
-        modules: createFreshModules(),
+        modules: createExamModules(langId),
+        exercises: buildInitialExercises(langId),
+        exerciseCorrect: 0,
+        exerciseAttempts: 0,
         flashcards: buildInitialDeck(langId),
         errors: [],
         expansionCount: 0
@@ -742,12 +914,15 @@
         activeTab: "dashboard",
         roadmapFilter: "ALL",
         fcLevelFilter: "ALL",
+        currentExerciseIndex: 0,
+        selectedOption: "",
+        exerciseFeedback: null,
         currentCardIndex: 0,
         showCardBack: false,
         chatHistory: [
           {
             role: "ai",
-            text: "Olá! Sou o teu Tutor IA do LinguaPath. Podes pedir explicações de gramática, exemplos para exames ou clicar em \"+10 Palavras Novas\" / \"Gerar com IA\" para expandir o teu baralho sempre que quiseres."
+            text: "Olá! Sou o teu Tutor IA do LinguaPath. Agora tens também a aba Exercícios para praticar e enviar erros direto para o Caderno de Erros."
           }
         ],
         profiles: {
@@ -786,25 +961,25 @@
       return state.profiles[state.activeLangId];
     }
 
-    function getFilteredCards(profile) {
-      if (state.fcLevelFilter === "ALL") return profile.flashcards;
-      return profile.flashcards.filter((c) => c.level === state.fcLevelFilter);
-    }
-
     function renderAll() {
       const profile = getProfile();
+      const cfg = EXAM_CONFIG[state.activeLangId] || EXAM_CONFIG.de;
+
       document.getElementById("langSelect").value = state.activeLangId;
       document.getElementById("levelSelect").value = profile.currentLevel;
       document.getElementById("dailyGoalInput").value = profile.dailyGoalMinutes;
       document.getElementById("goalLabel").textContent = profile.dailyGoalMinutes;
 
+      document.getElementById("examRoadmapTitle").textContent = `Trilha de Exame · ${cfg.langName}`;
+      document.getElementById("examBadgeName").textContent = cfg.examName;
+
       document.getElementById("streakStat").textContent = `${profile.streak} ${profile.streak === 1 ? "dia" : "dias"}`;
       document.getElementById("todayMinutesStat").textContent = `${profile.todayMinutes} min`;
 
       const completedCount = profile.modules.filter((m) => m.completed).length;
-      const reviewedCards = profile.flashcards.filter((c) => c.reviewedCount > 0).length;
       document.getElementById("completedModulesStat").textContent = `${completedCount} / ${profile.modules.length}`;
-      document.getElementById("activeProfileSummary").textContent = `${LANG_NAMES[state.activeLangId]} · Nível ${profile.currentLevel} · ${reviewedCards}/${profile.flashcards.length} cartões revisados`;
+      document.getElementById("activeProfileSummary").textContent = `${profile.exerciseCorrect} acertos · ${cfg.langName} · ${cfg.examName} · ${profile.currentLevel}`;
+      document.getElementById("exerciseScoreSummary").textContent = `Acertos: ${profile.exerciseCorrect} · Tentativas: ${profile.exerciseAttempts}`;
 
       const pct = Math.min(100, Math.round((profile.todayMinutes / Math.max(1, profile.dailyGoalMinutes)) * 100));
       document.getElementById("goalProgressBar").style.width = `${pct}%`;
@@ -817,9 +992,10 @@
       });
 
       renderHabits(profile);
+      renderExercises(profile);
+      renderRoadmap(profile);
       renderFlashcards(profile);
       renderChat();
-      renderRoadmap(profile);
       renderErrors(profile);
       renderPomodoro();
       saveState();
@@ -845,6 +1021,77 @@
         .join("");
     }
 
+    function renderExercises(profile) {
+      const stage = document.getElementById("exerciseStage");
+      const list = profile.exercises || [];
+      if (!list.length) {
+        stage.innerHTML = `<div class="empty-state">Sem exercícios disponíveis. Clique em <strong>+5 Exercícios Novos</strong>.</div>`;
+        return;
+      }
+      if (state.currentExerciseIndex >= list.length) state.currentExerciseIndex = 0;
+      const ex = list[state.currentExerciseIndex];
+
+      stage.innerHTML = `
+        <div class="exercise-box">
+          <div>
+            <span class="badge">${ex.level}</span>
+            <span class="badge badge-orange">${escapeHtml(ex.topic)} · Questão ${state.currentExerciseIndex + 1}/${list.length}</span>
+          </div>
+          <div class="exercise-prompt">${escapeHtml(ex.prompt)}</div>
+          <div class="options-grid">
+            ${ex.options
+              .map(
+                (opt) =>
+                  `<button class="option-btn ${state.selectedOption === opt ? "selected" : ""}" onclick="selectExerciseOption('${escapeAttr(opt)}')" type="button">${escapeHtml(opt)}</button>`
+              )
+              .join("")}
+          </div>
+          ${
+            state.exerciseFeedback
+              ? `<div class="feedback-banner ${state.exerciseFeedback.ok ? "feedback-ok" : "feedback-err"}">${escapeHtml(state.exerciseFeedback.text)}</div>`
+              : ""
+          }
+          <div class="form-row">
+            <button class="btn btn-primary" onclick="checkExerciseAnswer()" type="button">Verificar resposta</button>
+            <button class="btn btn-soft" onclick="nextExercise()" type="button">Próximo exercício</button>
+          </div>
+        </div>
+      `;
+    }
+
+    function renderRoadmap(profile) {
+      const pillsContainer = document.getElementById("cefrFilterPills");
+      const filters = ["ALL", ...CEFR_LEVELS];
+      pillsContainer.innerHTML = filters
+        .map(
+          (f) =>
+            `<button class="pill ${state.roadmapFilter === f ? "active" : ""}" onclick="setRoadmapFilter('${f}')" type="button">${
+              f === "ALL" ? "Todos (A1–C2)" : f
+            }</button>`
+        )
+        .join("");
+
+      const filtered =
+        state.roadmapFilter === "ALL"
+          ? profile.modules
+          : profile.modules.filter((m) => m.level === state.roadmapFilter);
+
+      document.getElementById("modulesList").innerHTML = filtered
+        .map(
+          (m) => `
+          <div class="list-item">
+            <div>
+              <span class="badge ${m.level.startsWith("C") ? "badge-orange" : ""}">${m.kind} · ${m.level}</span>
+              <strong style="margin-left:8px;">${escapeHtml(m.title)}</strong>
+            </div>
+            <button class="btn ${m.completed ? "btn-soft" : "btn-primary"}" style="padding:6px 12px;" onclick="toggleModule('${m.id}')" type="button">
+              ${m.completed ? "Concluído" : "Marcar"}
+            </button>
+          </div>`
+        )
+        .join("");
+    }
+
     function renderFlashcards(profile) {
       const pillsEl = document.getElementById("fcLevelPills");
       const filters = ["ALL", ...CEFR_LEVELS];
@@ -857,7 +1104,11 @@
         )
         .join("");
 
-      const cards = getFilteredCards(profile);
+      const cards =
+        state.fcLevelFilter === "ALL"
+          ? profile.flashcards
+          : profile.flashcards.filter((c) => c.level === state.fcLevelFilter);
+
       const stage = document.getElementById("flashcardStage");
       document.getElementById("deckTotalCount").textContent = cards.length;
 
@@ -881,6 +1132,7 @@
             }
           </div>
           <div class="form-row">
+            <button class="btn btn-soft" onclick="speakText('${escapeAttr(card.front)}')" type="button">Ouvir</button>
             <button class="btn btn-soft" onclick="flipCard()" type="button">${state.showCardBack ? "Ocultar" : "Mostrar resposta"}</button>
             <button class="btn btn-primary" onclick="reviewCard('${card.id}', true)" type="button">Acertei (+intervalo)</button>
             <button class="btn btn-danger" onclick="reviewCard('${card.id}', false)" type="button">Revisar de novo</button>
@@ -915,43 +1167,10 @@
       box.scrollTop = box.scrollHeight;
     }
 
-    function renderRoadmap(profile) {
-      const pillsContainer = document.getElementById("cefrFilterPills");
-      const filters = ["ALL", ...CEFR_LEVELS];
-      pillsContainer.innerHTML = filters
-        .map(
-          (f) =>
-            `<button class="pill ${state.roadmapFilter === f ? "active" : ""}" onclick="setRoadmapFilter('${f}')" type="button">${
-              f === "ALL" ? "Todos (A1–C2)" : f
-            }</button>`
-        )
-        .join("");
-
-      const filtered =
-        state.roadmapFilter === "ALL"
-          ? profile.modules
-          : profile.modules.filter((m) => m.level === state.roadmapFilter);
-
-      document.getElementById("modulesList").innerHTML = filtered
-        .map(
-          (m) => `
-          <div class="list-item">
-            <div>
-              <span class="badge ${m.kind === "Exame" ? "badge-orange" : ""}">${m.kind}</span>
-              <strong style="margin-left:8px;">${escapeHtml(m.title)}</strong>
-            </div>
-            <button class="btn ${m.completed ? "btn-soft" : "btn-primary"}" style="padding:6px 12px;" onclick="toggleModule('${m.id}')" type="button">
-              ${m.completed ? "Concluído" : "Marcar"}
-            </button>
-          </div>`
-        )
-        .join("");
-    }
-
     function renderErrors(profile) {
       const list = document.getElementById("errorsList");
       if (!profile.errors.length) {
-        list.innerHTML = `<div class="empty-state">Caderno de erros vazio. Anote aqui dúvidas ou erros para revisar depois.</div>`;
+        list.innerHTML = `<div class="empty-state">Caderno de erros vazio. Anote aqui dúvidas ou erros de exercícios para revisar.</div>`;
         return;
       }
       list.innerHTML = profile.errors
@@ -982,9 +1201,23 @@
         .replace(/"/g, "&quot;");
     }
 
+    function escapeAttr(str) {
+      return String(str).replace(/'/g, "\\'").replace(/"/g, "&quot;");
+    }
+
+    function speakText(text) {
+      if (!("speechSynthesis" in window)) return;
+      const cfg = EXAM_CONFIG[state.activeLangId] || EXAM_CONFIG.de;
+      const utter = new SpeechSynthesisUtterance(text);
+      utter.lang = cfg.ttsLang;
+      window.speechSynthesis.cancel();
+      window.speechSynthesis.speak(utter);
+    }
+
     function expandVocabularyBatch() {
       const profile = getProfile();
       const lang = state.activeLangId;
+      const cfg = EXAM_CONFIG[lang] || EXAM_CONFIG.de;
       const existingFronts = new Set(profile.flashcards.map((c) => c.front.toLowerCase()));
       const pool = EXPANSION_POOL[lang] || [];
       let added = 0;
@@ -1013,9 +1246,9 @@
           profile.flashcards.push({
             id: `${lang}-gen-${Date.now()}-${i}`,
             level,
-            front: `${LANG_NAMES[lang]} · Expressão Prática #${batchNum}.${i} (${level})`,
+            front: `${cfg.examName} · Expressão #${batchNum}.${i} (${level})`,
             back: `Edite ou substitua pelo significado alvo #${batchNum}.${i}`,
-            example: `Exemplo de aplicação no nível ${level}.`,
+            example: `Exemplo para ${cfg.examName} nível ${level}.`,
             interval: 1,
             reviewedCount: 0
           });
@@ -1024,14 +1257,43 @@
       }
 
       renderAll();
-      alert(`+${added} novos flashcards adicionados ao baralho de ${LANG_NAMES[lang]}!`);
+      alert(`+${added} novos flashcards adicionados ao baralho de ${cfg.langName} (${cfg.examName})!`);
+    }
+
+    function generateMoreExercises() {
+      const profile = getProfile();
+      const cfg = EXAM_CONFIG[state.activeLangId] || EXAM_CONFIG.de;
+      const level = profile.currentLevel;
+      const startNum = profile.exercises.length + 1;
+
+      for (let i = 0; i < 5; i++) {
+        const idx = startNum + i;
+        const correct = `${cfg.examName} · Opção correta #${idx}`;
+        profile.exercises.push({
+          id: `${state.activeLangId}-ex-gen-${Date.now()}-${idx}`,
+          level,
+          topic: `${cfg.examName} · Prática`,
+          prompt: `Questão ${idx} (${cfg.langName} · ${level}): Qual alternativa completa melhor a frase no padrão de exame?`,
+          options: [
+            correct,
+            `Distrator A #${idx}`,
+            `Distrator B #${idx}`,
+            `Distrator C #${idx}`
+          ],
+          answer: correct,
+          explanation: `A alternativa correta encaixa-se no registo e estrutura esperados para ${level}.`
+        });
+      }
+
+      renderAll();
+      alert("+5 novos exercícios adicionados!");
     }
 
     async function askTutorAI(promptText) {
       const trimmed = promptText.trim();
       if (!trimmed) return;
       const profile = getProfile();
-      const langName = LANG_NAMES[state.activeLangId];
+      const cfg = EXAM_CONFIG[state.activeLangId] || EXAM_CONFIG.de;
       const level = profile.currentLevel;
 
       state.chatHistory.push({ role: "user", text: trimmed });
@@ -1053,7 +1315,7 @@
                   {
                     parts: [
                       {
-                        text: `Você é um tutor de idiomas especialista em ${langName} (nível atual do aluno: ${level}). Responda em português de forma clara, prática e objetiva. Pedido do aluno: ${trimmed}`
+                        text: `Você é um tutor especialista em ${cfg.langName} focado no exame ${cfg.examName} (nível atual: ${level}). Responda em português de forma clara, prática e objetiva. Pedido: ${trimmed}`
                       }
                     ]
                   }
@@ -1073,27 +1335,24 @@
           });
         }
       } else {
-        const offlineReply = buildOfflineTutorResponse(langName, level, trimmed);
-        state.chatHistory.push({ role: "ai", text: offlineReply });
+        state.chatHistory.push({
+          role: "ai",
+          text:
+            `[Modo Tutor Offline · ${cfg.examName} · ${cfg.langName} ${level}]\n` +
+            `Sobre "${trimmed}":\n\n` +
+            `1. Foco no ${cfg.examName} (${level}): Revise estruturas recorrentes nas provas, conectores e regência.\n` +
+            `2. Prática ativa: Escreva uma frase curta usando o vocabulário novo e leia em voz alta.\n` +
+            `3. IA completa: Cole uma chave do Google Gemini acima para respostas generativas ilimitadas e geração automática de cartões.`
+        });
       }
 
       sendBtn.disabled = false;
       renderAll();
     }
 
-    function buildOfflineTutorResponse(langName, level, prompt) {
-      return (
-        `[Modo Tutor Offline · ${langName} ${level}]\n` +
-        `Sobre o teu pedido ("${prompt}"):\n\n` +
-        `1. Dica de estudo (${level}): Foca em identificar o verbo principal, conectores e preposições regidas na frase.\n` +
-        `2. Prática ativa: Transforma cada palavra nova numa frase curta ligada ao teu dia a dia ou a um tema de exame.\n` +
-        `3. Dica IA completa: Se quiseres respostas generativas ilimitadas e criação automática de cartões personalizados sobre qualquer tema, cola uma chave gratuita do Google AI Studio (Gemini) no campo acima.`
-      );
-    }
-
     async function generateCardsWithAI() {
       const profile = getProfile();
-      const langName = LANG_NAMES[state.activeLangId];
+      const cfg = EXAM_CONFIG[state.activeLangId] || EXAM_CONFIG.de;
       const level = profile.currentLevel;
       const apiKey = (localStorage.getItem(API_KEY_STORAGE) || "").trim();
 
@@ -1117,7 +1376,7 @@
                 {
                   parts: [
                     {
-                      text: `Gere exatamente 8 flashcards úteis de ${langName} para o nível ${level}. Responda APENAS no formato de linhas: palavra_ou_expressao ; traducao_em_portugues ; frase_de_exemplo_no_idioma. Sem numeração, sem markdown, sem texto extra.`
+                      text: `Gere exatamente 8 flashcards úteis de ${cfg.langName} para o exame ${cfg.examName} no nível ${level}. Responda APENAS no formato de linhas: palavra_ou_expressao ; traducao_em_portugues ; frase_de_exemplo_no_idioma. Sem numeração, sem markdown, sem texto extra.`
                     }
                   ]
                 }
@@ -1147,7 +1406,7 @@
         });
 
         renderAll();
-        alert(count > 0 ? `+${count} flashcards gerados pela IA!` : "Não foi possível interpretar os cartões. Tente novamente.");
+        alert(count > 0 ? `+${count} flashcards gerados pela IA para ${cfg.examName}!` : "Não foi possível interpretar os cartões.");
       } catch {
         alert("Erro ao gerar cartões com a IA. Verifique a ligação ou chave API.");
       } finally {
@@ -1155,6 +1414,46 @@
         btn.textContent = "Gerar com IA";
       }
     }
+
+    window.selectExerciseOption = (opt) => {
+      state.selectedOption = opt;
+      renderAll();
+    };
+
+    window.checkExerciseAnswer = () => {
+      const profile = getProfile();
+      const ex = profile.exercises[state.currentExerciseIndex];
+      if (!ex || !state.selectedOption) return;
+
+      profile.exerciseAttempts += 1;
+      if (state.streak === 0) profile.streak = 1;
+
+      if (state.selectedOption === ex.answer) {
+        profile.exerciseCorrect += 1;
+        state.exerciseFeedback = {
+          ok: true,
+          text: `Correto! ${ex.explanation}`
+        };
+      } else {
+        state.exerciseFeedback = {
+          ok: false,
+          text: `Incorreto. Resposta certa: "${ex.answer}". ${ex.explanation}`
+        };
+        profile.errors.unshift({
+          topic: ex.topic || "Exercício",
+          detail: `${ex.prompt} -> Resposta: ${ex.answer}`
+        });
+      }
+      renderAll();
+    };
+
+    window.nextExercise = () => {
+      const profile = getProfile();
+      state.selectedOption = "";
+      state.exerciseFeedback = null;
+      state.currentExerciseIndex = (state.currentExerciseIndex + 1) % Math.max(1, profile.exercises.length);
+      renderAll();
+    };
 
     window.toggleHabit = (idx) => {
       const p = getProfile();
@@ -1165,6 +1464,21 @@
 
     window.removeHabit = (idx) => {
       getProfile().habits.splice(idx, 1);
+      renderAll();
+    };
+
+    window.setRoadmapFilter = (filter) => {
+      state.roadmapFilter = filter;
+      renderAll();
+    };
+
+    window.toggleModule = (id) => {
+      const p = getProfile();
+      const mod = p.modules.find((m) => m.id === id);
+      if (mod) {
+        mod.completed = !mod.completed;
+        if (mod.completed && p.streak === 0) p.streak = 1;
+      }
       renderAll();
     };
 
@@ -1199,21 +1513,6 @@
       renderAll();
     };
 
-    window.setRoadmapFilter = (filter) => {
-      state.roadmapFilter = filter;
-      renderAll();
-    };
-
-    window.toggleModule = (id) => {
-      const p = getProfile();
-      const mod = p.modules.find((m) => m.id === id);
-      if (mod) {
-        mod.completed = !mod.completed;
-        if (mod.completed && p.streak === 0) p.streak = 1;
-      }
-      renderAll();
-    };
-
     window.removeError = (idx) => {
       getProfile().errors.splice(idx, 1);
       renderAll();
@@ -1224,6 +1523,8 @@
       askTutorAI(text);
     };
 
+    window.speakText = speakText;
+
     document.querySelectorAll(".tab-btn").forEach((btn) => {
       btn.addEventListener("click", () => {
         state.activeTab = btn.dataset.tab;
@@ -1233,6 +1534,9 @@
 
     document.getElementById("langSelect").addEventListener("change", (e) => {
       state.activeLangId = e.target.value;
+      state.currentExerciseIndex = 0;
+      state.selectedOption = "";
+      state.exerciseFeedback = null;
       state.currentCardIndex = 0;
       state.showCardBack = false;
       renderAll();
@@ -1257,6 +1561,8 @@
       input.value = "";
       renderAll();
     });
+
+    document.getElementById("generateMoreExercisesBtn").addEventListener("click", generateMoreExercises);
 
     document.getElementById("addFlashcardBtn").addEventListener("click", () => {
       const front = document.getElementById("fcFrontInput").value.trim();
