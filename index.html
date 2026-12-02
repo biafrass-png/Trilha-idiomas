@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>LinguaPath — Rumo ao B2 · Exercícios, Trilha de Exames, Flashcards, Revisão & Tutor IA</title>
+  <title>LinguaPath — Rumo ao B2 · Exercícios, Trilha de Exames, Sites de Estudo, Flashcards & Tutor IA</title>
   <style>
     :root {
       --bg-cream: #fff7f4;
@@ -106,6 +106,10 @@
       font-weight: 700;
       cursor: pointer;
       transition: transform 0.12s ease, opacity 0.15s ease;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
     }
 
     .btn:active {
@@ -487,7 +491,7 @@
     <header class="hero">
       <div>
         <h1>LinguaPath · Rumo ao B2</h1>
-        <p>Pilares de exercícios, Conectores A2–B2, Trilha de Exames, Flashcards, Revisão &amp; Tutor IA</p>
+        <p>Pilares de exercícios, Conectores A2–B2, Trilha de Exames, Sites de Estudo, Flashcards &amp; Tutor IA</p>
       </div>
       <div class="hero-controls">
         <select id="langSelect" aria-label="Idioma">
@@ -514,6 +518,7 @@
       <button class="tab-btn" data-tab="exercises" type="button">Exercícios</button>
       <button class="tab-btn" data-tab="connectors" type="button">Conectores B2</button>
       <button class="tab-btn" data-tab="roadmap" type="button">Trilha de Exames</button>
+      <button class="tab-btn" data-tab="resources" type="button">Sites de Estudo</button>
       <button class="tab-btn" data-tab="flashcards" type="button">Flashcards</button>
       <button class="tab-btn" data-tab="review" type="button">Revisão</button>
       <button class="tab-btn" data-tab="ai" type="button">Tutor IA</button>
@@ -544,7 +549,7 @@
       </div>
 
       <div class="card">
-        <h3>Atenção hoje &amp; Foco rumo ao B2</h3>
+        <h3>Atenção hoje &amp; Foco no nível <span id="dashboardLevelBadge">A1</span></h3>
         <div id="todayFocusBox"></div>
       </div>
 
@@ -581,7 +586,7 @@
       <div class="card">
         <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:8px; margin-bottom:10px;">
           <div>
-            <h3>Exercícios por Pilar, Nuances &amp; Nível</h3>
+            <h3>Exercícios · Nível <span id="exerciseActiveLevelLabel">A1</span></h3>
             <div class="stat-sub" id="exerciseScoreSummary">Acertos: 0 · Tentativas: 0</div>
           </div>
           <button class="btn btn-orange" id="generateMoreExercisesBtn" type="button">+Mais Exercícios Reais</button>
@@ -594,7 +599,7 @@
       <div class="exam-lab-box">
         <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:10px; margin-bottom:10px;">
           <div>
-            <h3>Cronómetro de Prova &amp; Critérios B2 (Escrita &amp; Fala)</h3>
+            <h3>Cronómetro de Prova &amp; Critérios (Escrita &amp; Fala)</h3>
             <div class="stat-sub">Simule o tempo real de resposta oral (1–2 min) ou redação de exame (15–45 min)</div>
           </div>
           <div class="exam-clock" id="examClockDisplay">15:00</div>
@@ -625,7 +630,7 @@
           </div>
 
           <div class="card" style="margin-bottom:0;">
-            <h3>Prática de Fala (Gravar, Ouvir &amp; Critérios B2)</h3>
+            <h3>Prática de Fala (Gravar, Ouvir Gravação &amp; Critérios)</h3>
             <p class="stat-sub" style="margin-bottom:8px;">
               Grave a sua resposta oral no navegador e ouça em seguida para avaliar fluência, pausas e clareza.
             </p>
@@ -645,7 +650,7 @@
       <div class="card">
         <h3>Banco de Conectores e Expressões de Transição (A2 → B2)</h3>
         <p class="stat-sub" style="margin-bottom:10px;">
-          Essenciais para encadear argumentos com fluidez na escrita e na fala de nível B2.
+          Essenciais para encadear argumentos com fluidez na escrita e na fala.
         </p>
         <div class="cefr-pills" id="connectorCategoryPills"></div>
         <div id="connectorsList"></div>
@@ -667,10 +672,28 @@
       </div>
     </section>
 
+    <section id="resources" class="panel">
+      <div class="card">
+        <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:8px; margin-bottom:10px;">
+          <div>
+            <h3 id="resourcesTitle">Sites de Estudo por Módulo &amp; Exercício</h3>
+            <div class="stat-sub">Links filtrados pelo nível escolhido no topo (<span id="resourceActiveLevelLabel">A1</span>)</div>
+          </div>
+          <span class="badge badge-orange" id="resourcesExamBadge">Goethe-Zertifikat</span>
+        </div>
+        <div class="cefr-pills" id="resourceModulePills"></div>
+        <div class="cefr-pills" id="resourceLevelPills"></div>
+        <div class="form-row">
+          <input type="text" id="resourceSearchInput" placeholder="Buscar site ou módulo (ex.: gramática, escuta, leitura, escrita, vocabulário)..." />
+        </div>
+        <div id="studyResourcesList"></div>
+      </div>
+    </section>
+
     <section id="flashcards" class="panel">
       <div class="card">
         <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:10px; margin-bottom:10px;">
-          <h3>Flashcards &amp; Expansão</h3>
+          <h3>Flashcards · Nível <span id="fcActiveLevelLabel">A1</span></h3>
           <div style="display:flex; flex-wrap:wrap; gap:8px;">
             <button class="btn btn-orange" id="generateMoreCardsBtn" type="button">+Palavras Reais</button>
             <button class="btn btn-soft" id="aiGenerateCardsBtn" type="button">Gerar com IA</button>
@@ -715,7 +738,7 @@
 
       <div class="card">
         <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:8px; margin-bottom:8px;">
-          <h3>Palavras no Baralho Atual (<span id="deckTotalCount">0</span>)</h3>
+          <h3>Palavras no Baralho (<span id="deckTotalCount">0</span>)</h3>
           <input type="text" id="deckSearchInput" placeholder="Buscar palavra ou tradução..." style="max-width:260px;" />
         </div>
         <div class="deck-preview" id="deckListPreview"></div>
@@ -796,18 +819,19 @@
   </div>
 
   <script>
-    const STORAGE_KEY = "linguapath_v9_1_speech_fixed";
+    const STORAGE_KEY = "linguapath_v11_level_focus";
     const API_KEY_STORAGE = "linguapath_gemini_key";
     const CEFR_LEVELS = ["A1", "A2", "B1", "B2", "C1", "C2"];
     const PILLARS = ["ALL", "Ler", "Escrever", "Fala", "Escuta", "Gramática"];
     const EXERCISE_BANDS = [
-      { id: "ALL", label: "Todos os níveis" },
+      { id: "ALL", label: "Todos do nível" },
       { id: "A1-A2", label: "A1–A2" },
       { id: "B1-B2", label: "B1–B2" },
       { id: "C1-C2", label: "C1–C2" }
     ];
 
     const CONNECTOR_CATEGORIES = ["ALL", "Causa & Consequência", "Oposição & Concessão", "Opinião & Estrutura"];
+    const RESOURCE_MODULES = ["ALL", "Gramática", "Ler", "Escrever", "Fala", "Escuta", "Vocabulário & Conectores"];
 
     const B2_WRITING_CRITERIA = [
       "Estrutura clara (introdução, desenvolvimento, conclusão)",
@@ -833,11 +857,192 @@
     };
 
     const EXAM_CONFIG = {
-      de: { langName: "Alemão", examName: "Goethe-Zertifikat", ttsLang: "de-DE" },
-      en: { langName: "Inglês", examName: "TOEFL", ttsLang: "en-US" },
-      es: { langName: "Espanhol", examName: "DELE", ttsLang: "es-ES" },
-      fr: { langName: "Francês", examName: "DELF / DALF", ttsLang: "fr-FR" },
-      it: { langName: "Italiano", examName: "CILS / CELI", ttsLang: "it-IT" }
+      de: { langName: "Alemão", examName: "Goethe-Zertifikat" },
+      en: { langName: "Inglês", examName: "TOEFL" },
+      es: { langName: "Espanhol", examName: "DELE" },
+      fr: { langName: "Francês", examName: "DELF / DALF" },
+      it: { langName: "Italiano", examName: "CILS / CELI" }
+    };
+
+    const STUDY_RESOURCES = {
+      de: [
+        {
+          module: "Gramática",
+          level: "A1–C2",
+          siteName: "DW Learn German — Gramática & Exercícios",
+          description: "Explicações graduais, exercícios interativos e trilhas por nível CEFR.",
+          url: "https://learngerman.dw.com/"
+        },
+        {
+          module: "Escuta",
+          level: "A1–B2",
+          siteName: "Deutsche Welle — Top-Thema & Langsam gesprochene Nachrichten",
+          description: "Áudios reais e notícias em ritmo pausado ou normal para treinar compreensão auditiva.",
+          url: "https://learngerman.dw.com/de/nachrichten/s-800250"
+        },
+        {
+          module: "Ler",
+          level: "B1–C2",
+          siteName: "Goethe-Institut — Leitfäden & Übungsmaterialien",
+          description: "Materiais oficiais e orientações sobre formatos de leitura e provas do Goethe-Zertifikat.",
+          url: "https://www.goethe.de/de/spr/ueb.html"
+        },
+        {
+          module: "Escrever",
+          level: "B1–B2",
+          siteName: "Schubert Verlag — Kostenlose Übungen (Schreiben & Grammatik)",
+          description: "Fichas de treino de estrutura textual, conectores e redação para níveis intermediários.",
+          url: "https://www.schubert-verlag.de/aufgaben/index.htm"
+        },
+        {
+          module: "Fala",
+          level: "A2–B2",
+          siteName: "VHS Lernportal — Deutsch (Sprechen & Kommunikation)",
+          description: "Situações cotidianas e profissionais com prática guiada de expressão oral.",
+          url: "https://www.vhs-lernportal.de/"
+        },
+        {
+          module: "Vocabulário & Conectores",
+          level: "A1–C2",
+          siteName: "DWDS — Digitales Wörterbuch der deutschen Sprache",
+          description: "Dicionário de referência para exemplos reais, colocações e nuances de vocabulário.",
+          url: "https://www.dwds.de/"
+        }
+      ],
+      en: [
+        {
+          module: "Gramática",
+          level: "A1–C2",
+          siteName: "BBC Learning English — Grammar",
+          description: "Lições curtas, regras claras e quizzes rápidos de gramática inglesa.",
+          url: "https://www.bbc.co.uk/learningenglish/english/course/grammar"
+        },
+        {
+          module: "Escuta",
+          level: "B1–C2",
+          siteName: "BBC Learning English — 6 Minute English",
+          description: "Episódios curtos com temas atuais para treinar escuta e vocabulário.",
+          url: "https://www.bbc.co.uk/learningenglish/english/features/6-minute-english"
+        },
+        {
+          module: "Ler",
+          level: "B1–C2",
+          siteName: "British Council LearnEnglish — Reading",
+          description: "Textos por nível com atividades de compreensão e inferência.",
+          url: "https://learnenglish.britishcouncil.org/skills/reading"
+        },
+        {
+          module: "Escrever",
+          level: "B1–C2",
+          siteName: "British Council LearnEnglish — Writing",
+          description: "Modelos e exercícios práticos de escrita estruturada e argumentação.",
+          url: "https://learnenglish.britishcouncil.org/skills/writing"
+        },
+        {
+          module: "Fala",
+          level: "B1–C2",
+          siteName: "British Council LearnEnglish — Speaking",
+          description: "Prática de pronúncia, entonação e estratégias de resposta oral.",
+          url: "https://learnenglish.britishcouncil.org/skills/speaking"
+        },
+        {
+          module: "Vocabulário & Conectores",
+          level: "A1–C2",
+          siteName: "Cambridge Dictionary",
+          description: "Definições, exemplos de uso e diferenças de sentido em contexto.",
+          url: "https://dictionary.cambridge.org/"
+        }
+      ],
+      es: [
+        {
+          module: "Gramática",
+          level: "A1–C2",
+          siteName: "Instituto Cervantes — Aula de Español",
+          description: "Recursos e atividades organizadas por nível do Marco Comum Europeu.",
+          url: "https://cvc.cervantes.es/aula/"
+        },
+        {
+          module: "Ler",
+          level: "B1–C2",
+          siteName: "Instituto Cervantes — Diplomas DELE (Guías y Modelos)",
+          description: "Informações oficiais, modelos de prova e critérios de avaliação DELE.",
+          url: "https://examenes.cervantes.es/es/dele/preparar-prueba"
+        },
+        {
+          module: "Escuta",
+          level: "A2–C2",
+          siteName: "RTVE Audio — Podcasts y Noticias en Español",
+          description: "Áudios e programas para ampliar compreensão auditiva e vocabulário natural.",
+          url: "https://www.rtve.es/play/audios/"
+        },
+        {
+          module: "Vocabulário & Conectores",
+          level: "A1–C2",
+          siteName: "RAE — Diccionario de la lengua española (DLE)",
+          description: "Consulta oficial de significados, formas e registros do espanhol.",
+          url: "https://dle.rae.es/"
+        }
+      ],
+      fr: [
+        {
+          module: "Gramática",
+          level: "A1–C2",
+          siteName: "TV5MONDE — Apprendre le français",
+          description: "Exercícios interativos de gramática, compreensão e vocabulário por nível.",
+          url: "https://apprendre.tv5monde.com/"
+        },
+        {
+          module: "Escuta",
+          level: "A2–C2",
+          siteName: "RFI Savoirs — Journal en français facile",
+          description: "Notícias e atividades para treinar escuta e compreensão de textos orais.",
+          url: "https://francaisfacile.rfi.fr/"
+        },
+        {
+          module: "Ler",
+          level: "B1–C2",
+          siteName: "France Éducation international — DELF / DALF",
+          description: "Apresentação das provas, níveis e exemplos de atividades oficiais.",
+          url: "https://www.france-education-international.fr/diplomes-tests/delf-dalf"
+        },
+        {
+          module: "Vocabulário & Conectores",
+          level: "A1–C2",
+          siteName: "CNRTL — Centre National de Ressources Textuelles et Lexicales",
+          description: "Definições, sinônimos e exemplos de uso em francês.",
+          url: "https://www.cnrtl.fr/definition/"
+        }
+      ],
+      it: [
+        {
+          module: "Gramática",
+          level: "A1–C2",
+          siteName: "Alma Edizioni — Materiali e Risorse per l'Italiano",
+          description: "Atividades e materiais didáticos para prática de gramática e vocabulário.",
+          url: "https://www.almaedizioni.it/"
+        },
+        {
+          module: "Escuta",
+          level: "A2–C2",
+          siteName: "RaiPlay Sound — Podcast e Programmi Italiani",
+          description: "Áudios e programas para treinar compreensão auditiva em italiano.",
+          url: "https://www.raisound.com/"
+        },
+        {
+          module: "Ler",
+          level: "B1–C2",
+          siteName: "Università per Stranieri di Siena — Certificazione CILS",
+          description: "Informações oficiais sobre níveis e estrutura da certificação CILS.",
+          url: "https://cils.unistrasi.it/"
+        },
+        {
+          module: "Vocabulário & Conectores",
+          level: "A1–C2",
+          siteName: "Treccani — Vocabolario online",
+          description: "Dicionário de referência para consulta de palavras, expressões e nuances.",
+          url: "https://www.treccani.it/vocabolario/"
+        }
+      ]
     };
 
     const CONNECTORS_BANK = {
@@ -936,37 +1141,51 @@
           level: "A1",
           topic: "Verbos no presente",
           prompt: "Complete no presente: 'Ich ___ jeden Tag Deutsch.' (lernen)",
-          audioText: "Ich lerne jeden Tag Deutsch.",
           options: ["lerne", "lernst", "lernt", "lernen"],
           answer: "lerne",
           explanation: "Na 1ª pessoa do singular ('ich') no presente, a terminação regular é '-e'."
+        },
+        {
+          pillar: "Ler",
+          level: "A1",
+          topic: "Artigos e vocabulário básico (A1)",
+          prompt: "Qual artigo definido corresponde a 'Tisch' (mesa, masculino)?",
+          options: ["der", "die", "das", "den"],
+          answer: "der",
+          explanation: "'Tisch' é masculino ('der Tisch') no nominativo singular."
         },
         {
           pillar: "Gramática",
           level: "A2",
           topic: "Conectores nível A2",
           prompt: "Qual conector liga causa corretamente? 'Ich bleibe zu Hause, ___ ich müde bin.'",
-          audioText: "Ich bleibe zu Hause, weil ich müde bin.",
           options: ["weil", "obwohl", "oder", "aber"],
           answer: "weil",
           explanation: "'Weil' introduz a causa e envia o verbo conjugado para o fim da oração."
+        },
+        {
+          pillar: "Escrever",
+          level: "B1",
+          topic: "Concessão no B1",
+          prompt: "Complete com o conector adequado: '___ es regnet, gehen wir spazieren.'",
+          options: ["Obwohl", "Weil", "Damit", "Als"],
+          answer: "Obwohl",
+          explanation: "'Obwohl' expressa concessão ('embora') com verbo no fim da oração subordinada."
         },
         {
           pillar: "Ler",
           level: "B2",
           topic: "Nuances e palavras parecidas (B2)",
           prompt: "No contexto de um relatório, 'aktuell' significa:",
-          audioText: "Die aktuellen Zahlen zeigen einen klaren Trend.",
           options: ["atual / vigente", "real / efetivo", "antigo / ultrapassado", "eventual / incerto"],
           answer: "atual / vigente",
-          explanation: "'Aktuell' é falso cognato de 'atual' em português (não significa 'real/efetivo', que seria 'tatsächlich/wirklich')."
+          explanation: "'Aktuell' significa atual/vigente; 'tatsächlich/wirklich' corresponde a 'real/efetivo'."
         },
         {
           pillar: "Escrever",
           level: "B2",
           topic: "Conectores B2 na escrita",
           prompt: "Qual expressão introduz concessão mantendo a ordem normal do verbo na oração principal?",
-          audioText: "Trotz des Regens gingen wir spazieren.",
           options: ["Trotz des Regens...", "Obwohl es regnet...", "Weil es regnet...", "Damit es regnet..."],
           answer: "Trotz des Regens...",
           explanation: "'Trotz + Genitiv/Dativ' funciona como sintagma preposicional, não como oração subordinada com verbo no fim."
@@ -976,7 +1195,6 @@
           level: "B2",
           topic: "Argumentação e contraste (B2)",
           prompt: "Como contrapor dois lados de um tema de forma natural na prova oral B2?",
-          audioText: "Zum einen spart das Zeit, zum anderen fehlt der persönliche Kontakt.",
           options: ["Zum einen ... zum anderen ...", "Ich weiß nicht.", "Das ist nicht gut.", "Wo ist das?"],
           answer: "Zum einen ... zum anderen ...",
           explanation: "Organiza dois argumentos equilibrados com clareza discursiva de nível B2."
@@ -984,13 +1202,29 @@
         {
           pillar: "Escuta",
           level: "B2",
-          topic: "Simulado de Escuta (máx. 2 áudios)",
-          prompt: "Ouça com atenção (máximo de 2 reproduções) e identifique a conclusão:",
-          audioText: "Der Vorschlag klingt zwar spannend, lässt sich aber aktuell nicht umsetzen.",
-          maxPlays: 2,
+          topic: "Compreensão de diálogo / fala (B2)",
+          prompt: "Trecho: 'Der Vorschlag klingt zwar spannend, lässt sich aber aktuell nicht umsetzen.' Qual é a conclusão?",
           options: ["A ideia é interessante, mas inviável agora", "A ideia já foi aprovada para hoje", "A proposta foi rejeitada por ser cara", "Não há opinião sobre a proposta"],
           answer: "A ideia é interessante, mas inviável agora",
           explanation: "'Zwar ... aber' indica concessão seguida de restrição prática."
+        },
+        {
+          pillar: "Gramática",
+          level: "C1",
+          topic: "Estruturas formais e coesão (C1)",
+          prompt: "Qual conector formal indica consequência lógica em textos de nível C1?",
+          options: ["infolgedessen", "trotzdem", "sondern", "entweder"],
+          answer: "infolgedessen",
+          explanation: "'Infolgedessen' ('consequentemente') liga uma causa anterior ao seu resultado em registro formal."
+        },
+        {
+          pillar: "Ler",
+          level: "C2",
+          topic: "Precisão lexical e registro (C2)",
+          prompt: "Em análise crítica avançada, 'nachhaltig' refere-se a algo:",
+          options: ["duradouro e com impacto contínuo", "passageiro e superficial", "puramente acidental", "estritamente proibido"],
+          answer: "duradouro e com impacto contínuo",
+          explanation: "'Nachhaltig' indica efeito duradouro ou sustentável ao longo do tempo."
         }
       ],
       en: [
@@ -999,17 +1233,33 @@
           level: "A1",
           topic: "Present Tense",
           prompt: "Choose the correct present form: 'She ___ coffee every morning.'",
-          audioText: "She drinks coffee every morning.",
           options: ["drinks", "drink", "drinking", "drank"],
           answer: "drinks",
           explanation: "In the simple present, third-person singular ('she') takes '-s'."
+        },
+        {
+          pillar: "Gramática",
+          level: "A2",
+          topic: "Past & Connectors",
+          prompt: "Choose the best connector: 'I wanted to go out, ___ it was raining heavily.'",
+          options: ["but", "because", "so", "or"],
+          answer: "but",
+          explanation: "'But' contrasts the desire to go out with the rain."
+        },
+        {
+          pillar: "Ler",
+          level: "B1",
+          topic: "Reading & Contrast",
+          prompt: "Choose the right transition: 'The test was tough; ___, everyone passed.'",
+          options: ["however", "therefore", "meanwhile", "otherwise"],
+          answer: "however",
+          explanation: "'However' introduces a contrasting outcome."
         },
         {
           pillar: "Ler",
           level: "B2",
           topic: "Nuances & False Cognates (B2)",
           prompt: "In English, 'actually' is best translated as:",
-          audioText: "Actually, the meeting was moved to tomorrow morning.",
           options: ["na verdade / de fato", "atualmente / hoje em dia", "anualmente", "exatamente"],
           answer: "na verdade / de fato",
           explanation: "'Actually' means 'in fact / really', whereas 'currently' means 'atualmente'."
@@ -1017,10 +1267,8 @@
         {
           pillar: "Escuta",
           level: "B2",
-          topic: "Listening Simulation (max 2 plays)",
-          prompt: "Listen carefully (max 2 plays) and identify the speaker's stance:",
-          audioText: "While the data looks promising, we should be cautious before scaling up.",
-          maxPlays: 2,
+          topic: "Listening & Dialogue Comprehension (B2)",
+          prompt: "Transcript: 'While the data looks promising, we should be cautious before scaling up.' What is the speaker's stance?",
           options: ["Encouraged by data, yet urging caution", "Completely dismissive of the data", "Ready to scale up without review", "Unsure if data exists"],
           answer: "Encouraged by data, yet urging caution",
           explanation: "'While ... , we should be cautious' balances positive evidence with prudence."
@@ -1030,19 +1278,62 @@
           level: "B2",
           topic: "Nuanced Speaking (B2)",
           prompt: "Which phrase helps soften a strong claim in Speaking?",
-          audioText: "It tends to be more effective when students review regularly.",
           options: ["It tends to be more effective when...", "That is 100% the only way.", "Nobody ever does that.", "Wrong answer."],
           answer: "It tends to be more effective when...",
           explanation: "Hedging with 'tends to' makes generalizations sound natural and measured at B2."
+        },
+        {
+          pillar: "Escrever",
+          level: "C1",
+          topic: "Academic Cohesion (C1)",
+          prompt: "Which phrase introduces a logical consequence formally?",
+          options: ["Consequently,", "Anyway,", "Plus,", "Maybe,"],
+          answer: "Consequently,",
+          explanation: "'Consequently' fits formal analytical writing."
+        },
+        {
+          pillar: "Ler",
+          level: "C2",
+          topic: "Nuance & Precision (C2)",
+          prompt: "To 'mitigate' a risk means to:",
+          options: ["reduce its severity or impact", "ignore it completely", "double its cost", "announce it publicly"],
+          answer: "reduce its severity or impact",
+          explanation: "'Mitigate' means making something less severe or harmful."
         }
       ],
       es: [
+        {
+          pillar: "Gramática",
+          level: "A1",
+          topic: "Presente de indicativo",
+          prompt: "Completa: 'Yo ___ español todos los días.' (estudiar)",
+          options: ["estudio", "estudias", "estudia", "estudiamos"],
+          answer: "estudio",
+          explanation: "La primera persona del singular ('yo') en presente termina en '-o'."
+        },
+        {
+          pillar: "Gramática",
+          level: "A2",
+          topic: "Conectores básicos",
+          prompt: "Elige el conector adecuado: 'No salimos ___ hacía mucho frío.'",
+          options: ["porque", "aunque", "pero", "ni"],
+          answer: "porque",
+          explanation: "'Porque' introduce la causa de no salir."
+        },
+        {
+          pillar: "Ler",
+          level: "B1",
+          topic: "Contraste en B1",
+          prompt: "Completa: 'El curso es exigente; ___, vale la pena.'",
+          options: ["sin embargo", "por eso", "además", "luego"],
+          answer: "sin embargo",
+          explanation: "'Sin embargo' expresa contraste o concesión."
+        },
         {
           pillar: "Ler",
           level: "B2",
           topic: "Matices y falsos amigos (B2)",
           prompt: "En español, 'embarazada' significa:",
-          audioText: "Su hermana está embarazada de cinco meses.",
           options: ["grávida", "envergonhada", "ocupada", "doente"],
           answer: "grávida",
           explanation: "'Embarazada' significa grávida; 'envergonhada' é 'avergonzada'."
@@ -1050,22 +1341,64 @@
         {
           pillar: "Escuta",
           level: "B2",
-          topic: "Simulación de escucha (máx. 2 audios)",
-          prompt: "Escucha (máximo 2 reproducciones) y elige la idea principal:",
-          audioText: "Aunque la propuesta es costosa al principio, a medio plazo ahorra recursos.",
-          maxPlays: 2,
+          topic: "Comprensión oral / diálogo (B2)",
+          prompt: "Texto oral: 'Aunque la propuesta es costosa al principio, a medio plazo ahorra recursos.' Elige la idea principal:",
           options: ["Cuesta más al inicio, pero ahorra a medio plazo", "No ahorra nada", "Es barata desde el primer día", "Se canceló por el precio"],
           answer: "Cuesta más al inicio, pero ahorra a medio plazo",
           explanation: "Contrasta el coste inicial con el ahorro a medio plazo."
+        },
+        {
+          pillar: "Escrever",
+          level: "C1",
+          topic: "Conectores formales (C1)",
+          prompt: "Cuál conector formal indica consecuencia?",
+          options: ["en consecuencia", "a lo mejor", "de repente", "casi nunca"],
+          answer: "en consecuencia",
+          explanation: "'En consecuencia' es un conector formal de consecuencia."
+        },
+        {
+          pillar: "Ler",
+          level: "C2",
+          topic: "Precisión léxica (C2)",
+          prompt: "El verbo 'subsanar' significa:",
+          options: ["reparar o corregir un error", "empeorar una situación", "ocultar un dato", "aplazar sin motivo"],
+          answer: "reparar o corregir un error",
+          explanation: "'Subsanar' significa reparar, enmendar o corregir."
         }
       ],
       fr: [
+        {
+          pillar: "Gramática",
+          level: "A1",
+          topic: "Présent de l'indicatif",
+          prompt: "Complétez : 'Je ___ le français chaque semaine.' (étudier)",
+          options: ["étudie", "étudies", "étudions", "étudiez"],
+          answer: "étudie",
+          explanation: "À la première personne du singulier ('je'), la terminaison est '-e'."
+        },
+        {
+          pillar: "Gramática",
+          level: "A2",
+          topic: "Cause et conséquence",
+          prompt: "Choisissez le bon mot : 'Je reste à la maison ___ il pleut.'",
+          options: ["parce que", "mais", "puis", "sans"],
+          answer: "parce que",
+          explanation: "'Parce que' introduit la cause."
+        },
+        {
+          pillar: "Ler",
+          level: "B1",
+          topic: "Opposition au B1",
+          prompt: "Complétez : 'C'est difficile, ___ c'est très formateur.'",
+          options: ["mais", "donc", "ensuite", "alors"],
+          answer: "mais",
+          explanation: "'Mais' marque l'opposition entre la difficulté et l'intérêt formateur."
+        },
         {
           pillar: "Ler",
           level: "B2",
           topic: "Nuances et faux amis (B2)",
           prompt: "En français, 'actuellement' signifie :",
-          audioText: "Actuellement, le projet est en phase de préparation.",
           options: ["atualmente", "realmente / de fato", "eventualmente", "antigamente"],
           answer: "atualmente",
           explanation: "'Actuellement' correspond a 'atualmente' em português."
@@ -1073,22 +1406,64 @@
         {
           pillar: "Escuta",
           level: "B2",
-          topic: "Écoute guidée (max 2 écoutes)",
-          prompt: "Écoutez (max 2 fois) et choisissez la conclusion :",
-          audioText: "Bien que la solution soit exigeante, elle améliore la qualité globale.",
-          maxPlays: 2,
+          topic: "Compréhension orale (B2)",
+          prompt: "Extrait : 'Bien que la solution soit exigeante, elle améliore la qualité globale.' Choisissez la conclusion :",
           options: ["Exigeante, mais elle améliore la qualité", "Facile et sans effort", "À abandonner immédiatement", "Sans effet sur la qualité"],
           answer: "Exigeante, mais elle améliore la qualité",
           explanation: "'Bien que' introduit une concession suivie d'un bénéfice."
+        },
+        {
+          pillar: "Escrever",
+          level: "C1",
+          topic: "Cohésion formelle (C1)",
+          prompt: "Quel connecteur exprime une conséquence formelle ?",
+          options: ["par conséquent", "peut-être", "bref", "souvent"],
+          answer: "par conséquent",
+          explanation: "'Par conséquent' est un connecteur logique formel."
+        },
+        {
+          pillar: "Ler",
+          level: "C2",
+          topic: "Nuance lexicale (C2)",
+          prompt: "'Atténuer' un problème signifie :",
+          options: ["en réduire l'intensité", "l'aggraver", "le créer", "l'ignorer"],
+          answer: "en réduire l'intensité",
+          explanation: "'Atténuer' signifie diminuer ou adoucir."
         }
       ],
       it: [
+        {
+          pillar: "Gramática",
+          level: "A1",
+          topic: "Presente indicativo",
+          prompt: "Completa: 'Io ___ italiano ogni giorno.' (studiare)",
+          options: ["studio", "studi", "studia", "studiamo"],
+          answer: "studio",
+          explanation: "Alla prima persona singolare ('io') il presente termina in '-o'."
+        },
+        {
+          pillar: "Gramática",
+          level: "A2",
+          topic: "Connettori di base",
+          prompt: "Scegli il connettore: 'Resto a casa ___ fa freddo.'",
+          options: ["perché", "ma", "oppure", "senza"],
+          answer: "perché",
+          explanation: "'Perché' introduce la causa."
+        },
+        {
+          pillar: "Ler",
+          level: "B1",
+          topic: "Contrasto nel B1",
+          prompt: "Completa: 'È impegnativo, ___ molto utile.'",
+          options: ["tuttavia", "quindi", "poi", "dunque"],
+          answer: "tuttavia",
+          explanation: "'Tuttavia' esprime contrasto o concessione."
+        },
         {
           pillar: "Ler",
           level: "B2",
           topic: "Sfumature e falsi amici (B2)",
           prompt: "In italiano, 'attualmente' significa:",
-          audioText: "Attualmente stiamo valutando diverse opzioni.",
           options: ["atualmente", "effettivamente / davvero", "casualmente", "raramente"],
           answer: "atualmente",
           explanation: "'Attualmente' significa 'atualmente'."
@@ -1096,13 +1471,29 @@
         {
           pillar: "Escuta",
           level: "B2",
-          topic: "Ascolto guidato (max 2 ascolti)",
-          prompt: "Ascolta (max 2 volte) e individua il punto centrale:",
-          audioText: "Sebbene il percorso sia impegnativo, i risultati sono duraturi.",
-          maxPlays: 2,
+          topic: "Comprensione orale (B2)",
+          prompt: "Trascrizione: 'Sebbene il percorso sia impegnativo, i risultati sono duraturi.' Individua il punto centrale:",
           options: ["Impegnativo, ma con risultati duraturi", "Breve e senza ostacoli", "Rinviato a tempo indeterminato", "Privo di risultati"],
           answer: "Impegnativo, ma con risultati duraturi",
           explanation: "'Sebbene' introduce la concessione e mette in evidenza risultati duraturi."
+        },
+        {
+          pillar: "Escrever",
+          level: "C1",
+          topic: "Coesione formale (C1)",
+          prompt: "Quale connettore indica una conseguenza in registro formale?",
+          options: ["di conseguenza", "magari", "forse", "spesso"],
+          answer: "di conseguenza",
+          explanation: "'Di conseguenza' collega una causa alla conseguenza."
+        },
+        {
+          pillar: "Ler",
+          level: "C2",
+          topic: "Precisione lessicale (C2)",
+          prompt: "'Mitigare' un effetto significa:",
+          options: ["renderlo meno intenso", "renderlo più grave", "raddoppiarlo", "annullarlo"],
+          answer: "renderlo meno intenso",
+          explanation: "'Mitigare' significa attenuare o ridurre l'intensità."
         }
       ]
     };
@@ -1111,10 +1502,18 @@
       de: [
         {
           pillar: "Gramática",
+          level: "A1",
+          topic: "Verbo sein no presente",
+          prompt: "Complete: 'Wir ___ aus Brasilien.'",
+          options: ["sind", "bin", "seid", "ist"],
+          answer: "sind",
+          explanation: "Para 'wir' (nós), a forma de 'sein' no presente é 'sind'."
+        },
+        {
+          pillar: "Gramática",
           level: "B2",
           topic: "Konjunktiv II / Höflichkeit & Hypothese",
           prompt: "Complete: 'Wenn ich mehr Zeit ___, würde ich noch einen Kurs besuchen.'",
-          audioText: "Wenn ich mehr Zeit hätte, würde ich noch einen Kurs besuchen.",
           options: ["hätte", "habe", "hatte", "sei"],
           answer: "hätte",
           explanation: "Condição hipotética no presente/futuro com 'wenn' usa Konjunktiv II ('hätte')."
@@ -1122,10 +1521,8 @@
         {
           pillar: "Escuta",
           level: "B2",
-          topic: "Simulado de Escuta (máx. 2 áudios)",
-          prompt: "Ouça (máximo de 2 reproduções) e diga o que foi decidido:",
-          audioText: "Wir verschieben die Sitzung auf Freitag, damit alle teilnehmen können.",
-          maxPlays: 2,
+          topic: "Compreensão de aviso / reunião (B2)",
+          prompt: "Aviso: 'Wir verschieben die Sitzung auf Freitag, damit alle teilnehmen können.' O que foi decidido?",
           options: ["Adiaram para sexta para todos participarem", "Cancelaram a reunião", "Anteciparam para hoje", "Mantiveram sem alterações"],
           answer: "Adiaram para sexta para todos participarem",
           explanation: "'Damit alle teilnehmen können' indica a finalidade da mudança para sexta-feira."
@@ -1134,10 +1531,18 @@
       en: [
         {
           pillar: "Gramática",
+          level: "A1",
+          topic: "Verb to be",
+          prompt: "Complete: 'They ___ ready for the class.'",
+          options: ["are", "am", "is", "be"],
+          answer: "are",
+          explanation: "'They' takes 'are' in the simple present."
+        },
+        {
+          pillar: "Gramática",
           level: "B2",
           topic: "Conditionals & Nuance",
           prompt: "Complete: 'If we ___ earlier, we would have caught the train.'",
-          audioText: "If we had left earlier, we would have caught the train.",
           options: ["had left", "leave", "will leave", "would leave"],
           answer: "had left",
           explanation: "Third conditional uses 'If + past perfect', 'would have + past participle'."
@@ -1147,48 +1552,70 @@
 
     const STARTER_VOCAB = {
       de: [
+        { level: "A1", front: "der Termin", back: "o compromisso / horário marcado", example: "Ich habe um 10 Uhr einen Termin." },
         { level: "A1", front: "die Entscheidung", back: "a decisão", example: "Das ist eine wichtige Entscheidung." },
         { level: "A2", front: "sich gewöhnen an", back: "acostumar-se com", example: "Ich gewöhne mich langsam an das Wetter." },
         { level: "B1", front: "berücksichtigen", back: "levar em consideração", example: "Wir müssen alle Faktoren berücksichtigen." },
-        { level: "B2", front: "sich auseinandersetzen mit", back: "lidar profundamente / debruçar-se sobre", example: "Man muss sich kritisch mit dem Thema auseinandersetzen." }
+        { level: "B2", front: "sich auseinandersetzen mit", back: "lidar profundamente / debruçar-se sobre", example: "Man muss sich kritisch mit dem Thema auseinandersetzen." },
+        { level: "C1", front: "nachhaltig", back: "sustentável / duradouro", example: "Wir suchen nach einer nachhaltigen Lösung." },
+        { level: "C2", front: "weitreichend", back: "de amplo alcance / de grande impacto", example: "Die Reform hat weitreichende Folgen." }
       ],
       en: [
         { level: "A1", front: "to improve", back: "melhorar", example: "I practice every day to improve my English." },
         { level: "A2", front: "to figure out", back: "descobrir / resolver", example: "We need to figure out the best solution." },
         { level: "B1", front: "nevertheless", back: "no entanto / apesar disso", example: "The task was hard; nevertheless, she finished it." },
-        { level: "B2", front: "to take into account", back: "levar em consideração", example: "Please take the deadline into account." }
+        { level: "B2", front: "to take into account", back: "levar em consideração", example: "Please take the deadline into account." },
+        { level: "C1", front: "to substantiate", back: "comprovar / fundamentar", example: "You need evidence to substantiate that claim." },
+        { level: "C2", front: "unprecedented", back: "sem precedentes", example: "The shift happened at an unprecedented pace." }
       ],
       es: [
         { level: "A1", front: "lograr", back: "conseguir / alcançar", example: "Con constancia vas a lograr tu meta." },
-        { level: "B1", front: "sin embargo", back: "no entanto", example: "Es difícil; sin embargo, vale la pena." }
+        { level: "A2", front: "darse cuenta", back: "perceber-se / dar-se conta", example: "Me di cuenta del error enseguida." },
+        { level: "B1", front: "sin embargo", back: "no entanto", example: "Es difícil; sin embargo, vale la pena." },
+        { level: "B2", front: "llevar a cabo", back: "realizar / executar", example: "Van a llevar a cabo el proyecto." },
+        { level: "C1", front: "fomentar", back: "fomentar / incentivar", example: "Hay que fomentar la lectura." },
+        { level: "C2", front: "inexorable", back: "inexorável", example: "El paso del tiempo es inexorable." }
       ],
       fr: [
         { level: "A1", front: "améliorer", back: "melhorar", example: "Je veux améliorer mon niveau de français." },
-        { level: "B1", front: "cependant", back: "no entanto", example: "C'est complexe, cependant très intéressant." }
+        { level: "A2", front: "se rendre compte", back: "perceber / dar-se conta", example: "Je me rends compte de l'effort." },
+        { level: "B1", front: "cependant", back: "no entanto", example: "C'est complexe, cependant très intéressant." },
+        { level: "B2", front: "mettre en œuvre", back: "implementar / pôr em prática", example: "Il faut mettre en œuvre cette idée." },
+        { level: "C1", front: "favoriser", back: "favorecer / promover", example: "Cela favorise l'apprentissage." },
+        { level: "C2", front: "incontournable", back: "imprescindível / inevitável", example: "C'est une référence incontournable." }
       ],
       it: [
         { level: "A1", front: "migliorare", back: "melhorar", example: "Studio ogni giorno per migliorare." },
-        { level: "B1", front: "tuttavia", back: "todavia / no entanto", example: "È impegnativo, tuttavia molto utile." }
+        { level: "A2", front: "accorgersi", back: "perceber / dar-se conta", example: "Mi sono accorto del ritardo." },
+        { level: "B1", front: "tuttavia", back: "todavia / no entanto", example: "È impegnativo, tuttavia molto utile." },
+        { level: "B2", front: "prendere in considerazione", back: "levar em consideração", example: "Dobbiamo prendere in considerazione ogni opzione." },
+        { level: "C1", front: "promuovere", back: "promover / incentivar", example: "Il progetto promuove lo studio." },
+        { level: "C2", front: "imprescindibile", back: "imprescindível", example: "È un passaggio imprescindibile." }
       ]
     };
 
     const REAL_EXTRA_VOCAB = {
       de: [
+        { level: "A1", front: "die Frage", back: "a pergunta", example: "Hast du eine Frage?" },
         { level: "B2", front: "bewältigen", back: "superar / dar conta de", example: "Gemeinsam können wir diese Aufgabe bewältigen." },
         { level: "B2", front: "erforderlich", back: "necessário / exigido", example: "Dafür sind gute Kenntnisse erforderlich." },
         { level: "C1", front: "beeinträchtigen", back: "prejudicar / afetar negativamente", example: "Stress kann die Konzentration stark beeinträchtigen." }
       ],
       en: [
+        { level: "A1", front: "helpful", back: "útil / prestativo", example: "This guide is very helpful." },
         { level: "B2", front: "to address an issue", back: "abordar / resolver um problema", example: "We must address this issue immediately." },
         { level: "B2", front: "feasible", back: "viável / exequível", example: "That timeline seems feasible." }
       ],
       es: [
+        { level: "A1", front: "la respuesta", back: "a resposta", example: "La respuesta es clara." },
         { level: "B2", front: "llevar a cabo", back: "realizar / executar", example: "Van a llevar a cabo un nuevo proyecto." }
       ],
       fr: [
+        { level: "A1", front: "la question", back: "a pergunta", example: "C'est une bonne question." },
         { level: "B2", front: "mettre en œuvre", back: "implementar / pôr em prática", example: "Il faut mettre en œuvre cette stratégie." }
       ],
       it: [
+        { level: "A1", front: "la domanda", back: "a pergunta", example: "Ho una domanda semplice." },
         { level: "B2", front: "prendere in considerazione", back: "levar em consideração", example: "Dobbiamo prendere in considerazione ogni opzione." }
       ]
     };
@@ -1254,23 +1681,25 @@
       return {
         activeLangId: "de",
         activeTab: "dashboard",
-        roadmapFilter: "ALL",
+        roadmapFilter: "A1",
         roadmapSearch: "",
         pillarFilter: "ALL",
         exerciseBand: "ALL",
         connectorCategory: "ALL",
-        fcLevelFilter: "ALL",
+        resourceModule: "ALL",
+        resourceLevel: "A1",
+        resourceSearch: "",
+        fcLevelFilter: "A1",
         deckSearch: "",
         currentExerciseIndex: 0,
         selectedOption: "",
         exerciseFeedback: null,
-        audioPlaysUsed: 0,
         currentCardIndex: 0,
         showCardBack: false,
         chatHistory: [
           {
             role: "ai",
-            text: "Olá! Sou o teu Tutor IA do LinguaPath rumo ao B2. O botão de ouvir foi ajustado para funcionar com fallback de voz e sem falha de aspas."
+            text: "Olá! Sou o teu Tutor IA do LinguaPath. Quando você escolhe o nível lá em cima (A1 a C2), a página agora foca nesse nível automaticamente."
           }
         ],
         profiles: {
@@ -1281,6 +1710,18 @@
           it: createEmptyLanguageState("it")
         }
       };
+    }
+
+    function applyTopLevelToViews(level) {
+      state.roadmapFilter = level;
+      state.resourceLevel = level;
+      state.fcLevelFilter = level;
+      state.exerciseBand = "ALL";
+      state.currentExerciseIndex = 0;
+      state.selectedOption = "";
+      state.exerciseFeedback = null;
+      state.currentCardIndex = 0;
+      state.showCardBack = false;
     }
 
     let state = loadState();
@@ -1332,47 +1773,22 @@
 
     function getFilteredExercises(profile) {
       const list = profile.exercises || [];
+      const topLevel = profile.currentLevel;
+
+      const byTopLevel = list.filter((ex) => {
+        const levelOk = ex.level === topLevel;
+        const pillarOk = state.pillarFilter === "ALL" || ex.pillar === state.pillarFilter;
+        const bandOk = matchesExerciseBand(ex.level, state.exerciseBand);
+        return levelOk && pillarOk && bandOk;
+      });
+
+      if (byTopLevel.length > 0) return byTopLevel;
+
       return list.filter((ex) => {
         const pillarOk = state.pillarFilter === "ALL" || ex.pillar === state.pillarFilter;
         const bandOk = matchesExerciseBand(ex.level, state.exerciseBand);
         return pillarOk && bandOk;
       });
-    }
-
-    function speakText(text) {
-      if (!("speechSynthesis" in window) || !text) {
-        alert("Leitura em voz alta não suportada neste navegador.");
-        return;
-      }
-      const cfg = EXAM_CONFIG[state.activeLangId] || EXAM_CONFIG.de;
-      window.speechSynthesis.cancel();
-
-      const utter = new SpeechSynthesisUtterance(String(text));
-      utter.lang = cfg.ttsLang;
-
-      const voices = window.speechSynthesis.getVoices();
-      const exactVoice = voices.find((v) => v.lang.toLowerCase() === cfg.ttsLang.toLowerCase());
-      const prefixVoice = voices.find((v) =>
-        v.lang.toLowerCase().startsWith(cfg.ttsLang.split("-")[0].toLowerCase())
-      );
-      if (exactVoice) {
-        utter.voice = exactVoice;
-      } else if (prefixVoice) {
-        utter.voice = prefixVoice;
-      }
-
-      utter.onerror = () => {
-        alert("Não foi possível reproduzir o áudio neste dispositivo/navegador.");
-      };
-
-      window.speechSynthesis.speak(utter);
-    }
-
-    if ("speechSynthesis" in window) {
-      window.speechSynthesis.getVoices();
-      window.speechSynthesis.onvoiceschanged = () => {
-        window.speechSynthesis.getVoices();
-      };
     }
 
     function renderAll() {
@@ -1381,15 +1797,26 @@
 
       document.getElementById("langSelect").value = state.activeLangId;
       document.getElementById("levelSelect").value = profile.currentLevel;
+      document.getElementById("fcNewLevelSelect").value = profile.currentLevel;
       document.getElementById("dailyGoalInput").value = profile.dailyGoalMinutes;
       document.getElementById("goalLabel").textContent = profile.dailyGoalMinutes;
       document.getElementById("wordTargetInput").value = profile.wordTarget || 150;
       document.getElementById("writingDraftTextarea").value = profile.writingDraft || "";
       document.getElementById("roadmapSearchInput").value = state.roadmapSearch || "";
+      document.getElementById("resourceSearchInput").value = state.resourceSearch || "";
       document.getElementById("deckSearchInput").value = state.deckSearch || "";
+
+      document.getElementById("dashboardLevelBadge").textContent = profile.currentLevel;
+      document.getElementById("exerciseActiveLevelLabel").textContent = profile.currentLevel;
+      document.getElementById("resourceActiveLevelLabel").textContent =
+        state.resourceLevel === "ALL" ? "Todos" : state.resourceLevel;
+      document.getElementById("fcActiveLevelLabel").textContent =
+        state.fcLevelFilter === "ALL" ? "Todos" : state.fcLevelFilter;
 
       document.getElementById("examRoadmapTitle").textContent = `Trilha de Exame · ${cfg.langName} (${cfg.examName})`;
       document.getElementById("examBadgeName").textContent = cfg.examName;
+      document.getElementById("resourcesTitle").textContent = `Sites de Estudo · ${cfg.langName}`;
+      document.getElementById("resourcesExamBadge").textContent = cfg.examName;
 
       document.getElementById("streakStat").textContent = `${profile.streak} ${profile.streak === 1 ? "dia" : "dias"}`;
       document.getElementById("todayMinutesStat").textContent = `${profile.todayMinutes} min`;
@@ -1416,6 +1843,7 @@
       renderB2Checklists();
       renderConnectors();
       renderRoadmap(profile);
+      renderStudyResources();
       renderFlashcards(profile);
       renderReview(profile);
       renderChat();
@@ -1426,7 +1854,9 @@
     }
 
     function renderTodayFocus(profile) {
-      const reviewCardsCount = profile.flashcards.filter((c) => c.needsReview).length;
+      const reviewCardsCount = profile.flashcards.filter(
+        (c) => c.needsReview && c.level === profile.currentLevel
+      ).length;
       const openErrorsCount = (profile.errors || []).length;
       const nextTopic = profile.modules.find((m) => m.level === profile.currentLevel && !m.completed);
       const weak = getWeakestPillar(profile);
@@ -1434,8 +1864,8 @@
       document.getElementById("todayFocusBox").innerHTML = `
         <div class="list-item">
           <div>
-            <span class="badge">Revisão</span>
-            <strong style="margin-left:6px;">${reviewCardsCount} cartão(ões) para revisar</strong>
+            <span class="badge">Revisão (${profile.currentLevel})</span>
+            <strong style="margin-left:6px;">${reviewCardsCount} cartão(ões) para revisar no nível ${profile.currentLevel}</strong>
             <span class="stat-sub"> · ${openErrorsCount} erro(s) no caderno</span>
           </div>
           <button class="btn btn-soft" style="padding:5px 11px;" onclick="openTab('review')" type="button">Abrir Revisão</button>
@@ -1449,15 +1879,15 @@
         </div>
         <div class="list-item" style="margin-bottom:0;">
           <div>
-            <span class="badge">Foco B2</span>
+            <span class="badge">Foco ${profile.currentLevel}</span>
             <strong style="margin-left:6px;">${
               weak
                 ? `Pilar com mais erros recentes: ${PILLAR_LABELS[weak.pillar] || weak.pillar} (${weak.count})`
-                : "Sem erros acumulados por pilar ainda — treine Conectores B2 e Escuta."
+                : `Pratique exercícios e sites do nível ${profile.currentLevel} ou conectores.`
             }</strong>
           </div>
-          <button class="btn btn-orange" style="padding:5px 11px;" onclick="${weak ? `focusPillar('${weak.pillar}')` : `openTab('connectors')`}" type="button">
-            ${weak ? "Treinar pilar" : "Ver conectores"}
+          <button class="btn btn-orange" style="padding:5px 11px;" onclick="${weak ? `focusPillar('${weak.pillar}')` : `openTab('resources')`}" type="button">
+            ${weak ? "Treinar pilar" : "Ver sites"}
           </button>
         </div>
       `;
@@ -1497,13 +1927,11 @@
       const stage = document.getElementById("exerciseStage");
       const list = getFilteredExercises(profile);
       if (!list.length) {
-        stage.innerHTML = `<div class="empty-state">Sem exercícios para este filtro de pilar/nível. Clique em <strong>+Mais Exercícios Reais</strong> ou mude o filtro.</div>`;
+        stage.innerHTML = `<div class="empty-state">Sem exercícios para este filtro no nível ${profile.currentLevel}. Clique em <strong>+Mais Exercícios Reais</strong> ou mude o filtro.</div>`;
         return;
       }
       if (state.currentExerciseIndex >= list.length) state.currentExerciseIndex = 0;
       const ex = list[state.currentExerciseIndex];
-      const maxPlays = ex.maxPlays || null;
-      const playsLeft = maxPlays ? Math.max(0, maxPlays - (state.audioPlaysUsed || 0)) : null;
 
       stage.innerHTML = `
         <div class="exercise-box">
@@ -1511,11 +1939,8 @@
             <div>
               <span class="badge">${escapeHtml(ex.pillar || "Geral")}</span>
               <span class="badge badge-orange">${ex.level} · ${escapeHtml(ex.topic)} · Questão ${state.currentExerciseIndex + 1}/${list.length}</span>
-              ${maxPlays ? `<span class="badge">Áudios restantes: ${playsLeft}/${maxPlays}</span>` : ""}
             </div>
-            <button class="btn btn-soft" id="exerciseAudioBtn" style="padding:6px 12px;" ${maxPlays && playsLeft <= 0 ? "disabled" : ""} type="button">
-              ${maxPlays ? `Ouvir áudio (${playsLeft} rest.)` : "Ouvir áudio"}
-            </button>
+            <button class="btn btn-soft" style="padding:5px 11px;" onclick="goToModuleResources('${escapeAttr(ex.pillar || "Gramática")}')" type="button">Sites deste módulo</button>
           </div>
           <div class="exercise-prompt">${escapeHtml(ex.prompt)}</div>
           <div class="options-grid" id="exerciseOptionsGrid"></div>
@@ -1530,13 +1955,6 @@
           </div>
         </div>
       `;
-
-      const audioBtn = document.getElementById("exerciseAudioBtn");
-      if (audioBtn) {
-        audioBtn.addEventListener("click", () => {
-          playExerciseAudio(ex.audioText || ex.prompt, maxPlays || 0);
-        });
-      }
 
       const optsGrid = document.getElementById("exerciseOptionsGrid");
       ex.options.forEach((opt) => {
@@ -1558,13 +1976,13 @@
 
     function renderB2Checklists() {
       document.getElementById("b2WritingChecklist").innerHTML =
-        `<div class="stat-sub" style="font-weight:700;margin-bottom:6px;">Checklist B2 · Escrita</div>` +
+        `<div class="stat-sub" style="font-weight:700;margin-bottom:6px;">Checklist · Escrita</div>` +
         B2_WRITING_CRITERIA.map(
           (item) => `<label style="display:flex;align-items:center;gap:6px;font-size:0.84rem;margin-bottom:4px;cursor:pointer;"><input type="checkbox" /> <span>${escapeHtml(item)}</span></label>`
         ).join("");
 
       document.getElementById("b2SpeakingChecklist").innerHTML =
-        `<div class="stat-sub" style="font-weight:700;margin-bottom:6px;">Checklist B2 · Fala</div>` +
+        `<div class="stat-sub" style="font-weight:700;margin-bottom:6px;">Checklist · Fala</div>` +
         B2_SPEAKING_CRITERIA.map(
           (item) => `<label style="display:flex;align-items:center;gap:6px;font-size:0.84rem;margin-bottom:4px;cursor:pointer;"><input type="checkbox" /> <span>${escapeHtml(item)}</span></label>`
         ).join("");
@@ -1604,13 +2022,6 @@
         `;
         const actions = row.querySelector(".conn-actions");
 
-        const listenBtn = document.createElement("button");
-        listenBtn.type = "button";
-        listenBtn.className = "btn btn-soft";
-        listenBtn.style.padding = "5px 10px";
-        listenBtn.textContent = "Ouvir";
-        listenBtn.addEventListener("click", () => speakText(item.example));
-
         const cardBtn = document.createElement("button");
         cardBtn.type = "button";
         cardBtn.className = "btn btn-primary";
@@ -1620,7 +2031,6 @@
           addConnectorToFlashcards(item.phrase, item.meaning, item.example)
         );
 
-        actions.appendChild(listenBtn);
         actions.appendChild(cardBtn);
         container.appendChild(row);
       });
@@ -1632,10 +2042,11 @@
         const lvlMods = profile.modules.filter((m) => m.level === lvl);
         const done = lvlMods.filter((m) => m.completed).length;
         const pct = lvlMods.length ? Math.round((done / lvlMods.length) * 100) : 0;
+        const isCurrent = lvl === profile.currentLevel;
         return `
-          <div class="level-mini-card">
+          <div class="level-mini-card" style="${isCurrent ? "border-color: var(--pink-primary); background: #fff0f5;" : ""}">
             <div style="display:flex;justify-content:space-between;align-items:center;">
-              <strong style="font-size:0.88rem;">${lvl}</strong>
+              <strong style="font-size:0.88rem;">${lvl}${isCurrent ? " · Ativo" : ""}</strong>
               <span class="stat-sub">${done}/${lvlMods.length} (${pct}%)</span>
             </div>
             <div class="progress-bar" style="height:7px;margin-top:6px;">
@@ -1675,13 +2086,70 @@
                     <span style="margin-left:8px;font-weight:600;${m.completed ? "text-decoration:line-through;opacity:0.65;" : ""}">${escapeHtml(m.title)}</span>
                   </div>
                 </div>
-                <button class="btn ${m.completed ? "btn-soft" : "btn-primary"}" style="padding:6px 12px;" onclick="toggleModule('${m.id}')" type="button">
-                  ${m.completed ? "Estudado" : "Marcar"}
-                </button>
+                <div style="display:flex;gap:6px;flex-wrap:wrap;">
+                  <button class="btn btn-orange" style="padding:6px 10px;" onclick="goToTopicResources('${escapeAttr(m.title)}')" type="button">Sites</button>
+                  <button class="btn ${m.completed ? "btn-soft" : "btn-primary"}" style="padding:6px 12px;" onclick="toggleModule('${m.id}')" type="button">
+                    ${m.completed ? "Estudado" : "Marcar"}
+                  </button>
+                </div>
               </div>`
             )
             .join("")
         : `<div class="empty-state">Nenhum tópico encontrado para esse filtro ou busca.</div>`;
+    }
+
+    function renderStudyResources() {
+      document.getElementById("resourceModulePills").innerHTML = RESOURCE_MODULES.map(
+        (mod) =>
+          `<button class="pill ${state.resourceModule === mod ? "active" : ""}" onclick="setResourceModule('${mod}')" type="button">${
+            mod === "ALL" ? "Todos os módulos" : mod
+          }</button>`
+      ).join("");
+
+      const lvlFilters = ["ALL", ...CEFR_LEVELS];
+      document.getElementById("resourceLevelPills").innerHTML = lvlFilters
+        .map(
+          (lvl) =>
+            `<button class="pill ${state.resourceLevel === lvl ? "active" : ""}" onclick="setResourceLevel('${lvl}')" type="button">${
+              lvl === "ALL" ? "Todos os níveis" : lvl
+            }</button>`
+        )
+        .join("");
+
+      const allItems = STUDY_RESOURCES[state.activeLangId] || STUDY_RESOURCES.de;
+      const q = (state.resourceSearch || "").trim().toLowerCase();
+
+      const filtered = allItems.filter((item) => {
+        const modOk = state.resourceModule === "ALL" || item.module === state.resourceModule;
+        const lvlOk =
+          state.resourceLevel === "ALL" ||
+          item.level.includes(state.resourceLevel) ||
+          item.level.includes("A1–C2");
+        const searchOk =
+          !q ||
+          item.siteName.toLowerCase().includes(q) ||
+          item.description.toLowerCase().includes(q) ||
+          item.module.toLowerCase().includes(q);
+        return modOk && lvlOk && searchOk;
+      });
+
+      const listEl = document.getElementById("studyResourcesList");
+      listEl.innerHTML = filtered.length
+        ? filtered
+            .map(
+              (item) => `
+              <div class="list-item">
+                <div style="flex:1;">
+                  <span class="badge">${escapeHtml(item.module)}</span>
+                  <span class="badge badge-orange">${escapeHtml(item.level)}</span>
+                  <div style="margin-top:5px;"><strong>${escapeHtml(item.siteName)}</strong></div>
+                  <div class="stat-sub" style="margin-top:2px;">${escapeHtml(item.description)}</div>
+                </div>
+                <a class="btn btn-primary" style="padding:7px 12px;" href="${item.url}" target="_blank" rel="noopener noreferrer">Abrir site</a>
+              </div>`
+            )
+            .join("")
+        : `<div class="empty-state">Nenhum site encontrado para esse filtro ou busca.</div>`;
     }
 
     function renderFlashcards(profile) {
@@ -1703,7 +2171,7 @@
 
       const stage = document.getElementById("flashcardStage");
       if (!cards.length) {
-        stage.innerHTML = `<div class="empty-state">Nenhum cartão neste filtro. Clique em <strong>+Palavras Reais</strong> ou adicione palavras abaixo.</div>`;
+        stage.innerHTML = `<div class="empty-state">Nenhum cartão neste nível (${state.fcLevelFilter}). Clique em <strong>+Palavras Reais</strong> ou adicione palavras abaixo.</div>`;
       } else {
         if (state.currentCardIndex >= cards.length) state.currentCardIndex = 0;
         const card = cards[state.currentCardIndex];
@@ -1725,11 +2193,6 @@
         `;
 
         const actionsRow = document.getElementById("flashcardActionsRow");
-        const listenCardBtn = document.createElement("button");
-        listenCardBtn.type = "button";
-        listenCardBtn.className = "btn btn-soft";
-        listenCardBtn.textContent = "Ouvir";
-        listenCardBtn.addEventListener("click", () => speakText(card.front));
 
         const flipBtn = document.createElement("button");
         flipBtn.type = "button";
@@ -1749,7 +2212,6 @@
         againBtn.textContent = "Revisar de novo";
         againBtn.addEventListener("click", () => reviewCard(card.id, false));
 
-        actionsRow.appendChild(listenCardBtn);
         actionsRow.appendChild(flipBtn);
         actionsRow.appendChild(knewBtn);
         actionsRow.appendChild(againBtn);
@@ -1786,7 +2248,7 @@
     function renderReview(profile) {
       const weak = getWeakestPillar(profile);
       document.getElementById("reviewFocusBanner").innerHTML = weak
-        ? `<div class="feedback-banner feedback-err">Foco recomendado rumo ao B2: o pilar <strong>${escapeHtml(PILLAR_LABELS[weak.pillar] || weak.pillar)}</strong> acumulou ${weak.count} erro(s) recente(s).</div>`
+        ? `<div class="feedback-banner feedback-err">Foco recomendado: o pilar <strong>${escapeHtml(PILLAR_LABELS[weak.pillar] || weak.pillar)}</strong> acumulou ${weak.count} erro(s) recente(s).</div>`
         : "";
 
       const container = document.getElementById("reviewList");
@@ -1884,6 +2346,10 @@
         .replace(/</g, "&lt;")
         .replace(/>/g, "&gt;")
         .replace(/"/g, "&quot;");
+    }
+
+    function escapeAttr(str) {
+      return String(str).replace(/'/g, "\\'").replace(/"/g, "&quot;");
     }
 
     function expandVocabularyBatch() {
@@ -2085,7 +2551,6 @@
       state.currentExerciseIndex = 0;
       state.selectedOption = "";
       state.exerciseFeedback = null;
-      state.audioPlaysUsed = 0;
       renderAll();
     };
 
@@ -2094,7 +2559,6 @@
       state.currentExerciseIndex = 0;
       state.selectedOption = "";
       state.exerciseFeedback = null;
-      state.audioPlaysUsed = 0;
       renderAll();
     };
 
@@ -2103,7 +2567,6 @@
       state.currentExerciseIndex = 0;
       state.selectedOption = "";
       state.exerciseFeedback = null;
-      state.audioPlaysUsed = 0;
       renderAll();
     };
 
@@ -2112,11 +2575,42 @@
       renderAll();
     };
 
+    window.setResourceModule = (mod) => {
+      state.resourceModule = mod;
+      renderAll();
+    };
+
+    window.setResourceLevel = (lvl) => {
+      state.resourceLevel = lvl;
+      renderAll();
+    };
+
+    window.goToModuleResources = (pillar) => {
+      state.activeTab = "resources";
+      state.resourceLevel = getProfile().currentLevel;
+      state.resourceModule = RESOURCE_MODULES.includes(pillar) ? pillar : "ALL";
+      renderAll();
+    };
+
+    window.goToTopicResources = (topicTitle) => {
+      state.activeTab = "resources";
+      state.resourceLevel = getProfile().currentLevel;
+      const lower = topicTitle.toLowerCase();
+      if (lower.includes("gramática")) state.resourceModule = "Gramática";
+      else if (lower.includes("leitura") || lower.includes("ler")) state.resourceModule = "Ler";
+      else if (lower.includes("escrita") || lower.includes("escrever")) state.resourceModule = "Escrever";
+      else if (lower.includes("fala")) state.resourceModule = "Fala";
+      else if (lower.includes("escuta")) state.resourceModule = "Escuta";
+      else if (lower.includes("conectores") || lower.includes("vocabulário")) state.resourceModule = "Vocabulário & Conectores";
+      else state.resourceModule = "ALL";
+      renderAll();
+    };
+
     window.addConnectorToFlashcards = (front, back, example) => {
       const p = getProfile();
       p.flashcards.unshift({
         id: `${state.activeLangId}-conn-${Date.now()}`,
-        level: "B2",
+        level: p.currentLevel,
         front,
         back,
         example,
@@ -2125,16 +2619,7 @@
         needsReview: false
       });
       renderAll();
-      alert(`"${front}" adicionado aos Flashcards (B2)!`);
-    };
-
-    window.playExerciseAudio = (text, maxPlays) => {
-      if (maxPlays && state.audioPlaysUsed >= maxPlays) return;
-      if (maxPlays) {
-        state.audioPlaysUsed += 1;
-      }
-      speakText(text);
-      renderAll();
+      alert(`"${front}" adicionado aos Flashcards (${p.currentLevel})!`);
     };
 
     window.selectExerciseOption = (opt) => {
@@ -2177,7 +2662,6 @@
       const list = getFilteredExercises(profile);
       state.selectedOption = "";
       state.exerciseFeedback = null;
-      state.audioPlaysUsed = 0;
       state.currentExerciseIndex = (state.currentExerciseIndex + 1) % Math.max(1, list.length);
       renderAll();
     };
@@ -2269,8 +2753,6 @@
       askTutorAI(text);
     };
 
-    window.speakText = speakText;
-
     document.getElementById("examTimerStartBtn").addEventListener("click", () => {
       if (examTimerInterval) return;
       examTimerInterval = setInterval(() => {
@@ -2353,6 +2835,12 @@
       saveState();
     });
 
+    document.getElementById("resourceSearchInput").addEventListener("input", (e) => {
+      state.resourceSearch = e.target.value;
+      renderStudyResources();
+      saveState();
+    });
+
     document.getElementById("deckSearchInput").addEventListener("input", (e) => {
       state.deckSearch = e.target.value;
       renderFlashcards(getProfile());
@@ -2403,18 +2891,15 @@
 
     document.getElementById("langSelect").addEventListener("change", (e) => {
       state.activeLangId = e.target.value;
-      state.currentExerciseIndex = 0;
-      state.selectedOption = "";
-      state.exerciseFeedback = null;
-      state.audioPlaysUsed = 0;
-      state.currentCardIndex = 0;
-      state.showCardBack = false;
+      const p = getProfile();
+      applyTopLevelToViews(p.currentLevel);
       renderAll();
     });
 
     document.getElementById("levelSelect").addEventListener("change", (e) => {
-      getProfile().currentLevel = e.target.value;
-      document.getElementById("fcNewLevelSelect").value = e.target.value;
+      const newLevel = e.target.value;
+      getProfile().currentLevel = newLevel;
+      applyTopLevelToViews(newLevel);
       renderAll();
     });
 
