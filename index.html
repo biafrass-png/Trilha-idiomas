@@ -241,7 +241,7 @@
       justify-content: space-between;
       align-items: center;
       gap: 10px;
-      padding: 11px 13px;
+      padding: 12px 14px;
       border-radius: var(--radius-sm);
       background: var(--bg-cream);
       border: 1px solid #fbe0e9;
@@ -493,7 +493,6 @@
       <button class="tab-btn" data-tab="backup" type="button">Backup</button>
     </nav>
 
-    <!-- PAINEL & POMODORO -->
     <section id="dashboard" class="panel active">
       <div class="grid-3">
         <div class="card">
@@ -545,7 +544,6 @@
       </div>
     </section>
 
-    <!-- EXERCÍCIOS INTERATIVOS -->
     <section id="exercises" class="panel">
       <div class="card">
         <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:8px; margin-bottom:10px;">
@@ -559,7 +557,6 @@
       </div>
     </section>
 
-    <!-- TRILHA DE EXAMES -->
     <section id="roadmap" class="panel">
       <div class="card">
         <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:8px; margin-bottom:10px;">
@@ -571,7 +568,6 @@
       </div>
     </section>
 
-    <!-- FLASHCARDS & EXPANSÃO INFINITA -->
     <section id="flashcards" class="panel">
       <div class="card">
         <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:10px; margin-bottom:10px;">
@@ -624,7 +620,6 @@
       </div>
     </section>
 
-    <!-- TUTOR IA -->
     <section id="ai" class="panel">
       <div class="card">
         <h3>Tutor de Idiomas com IA</h3>
@@ -648,7 +643,6 @@
       </div>
     </section>
 
-    <!-- CADERNO DE ERROS -->
     <section id="errors" class="panel">
       <div class="card">
         <h3>Caderno de Erros &amp; Revisão</h3>
@@ -661,7 +655,6 @@
       </div>
     </section>
 
-    <!-- BACKUP -->
     <section id="backup" class="panel">
       <div class="card">
         <h3>Exportar e Importar Progresso (JSON)</h3>
@@ -678,9 +671,18 @@
   </div>
 
   <script>
-    const STORAGE_KEY = "linguapath_exercises_v4";
+    const STORAGE_KEY = "linguapath_grammar_roadmap_v5";
     const API_KEY_STORAGE = "linguapath_gemini_key";
     const CEFR_LEVELS = ["A1", "A2", "B1", "B2", "C1", "C2"];
+
+    const LEVEL_GRAMMAR = {
+      A1: "Presente, artigos definidos/indefinidos, plural, negação, perguntas diretas, pronomes pessoais/possessivos e ordem básica da frase",
+      A2: "Pretéritos básicos, verbos separáveis e modais, preposições de lugar/tempo, comparativo/superlativo e conjunções simples",
+      B1: "Orações subordinadas e conectores (obwohl, trotzdem, während, falls), verbos reflexivos e preposições regidas, voz passiva simples e pronomes relativos",
+      B2: "Conectores duplos/avançados, construções impessoais/passivas, particípios como adjetivos, subjuntivo/condicional e discurso indireto",
+      C1: "Estruturas nominais vs. verbais, construções participiais complexas, voz passiva em vários tempos/modos, matizes modais e conectores formais",
+      C2: "Domínio idiomático e estilístico avançado, inversões e elipses refinadas, nuances modais e subjuntivas finas e coesão textual precisa"
+    };
 
     const EXAM_CONFIG = {
       de: {
@@ -688,9 +690,8 @@
         examName: "Goethe-Zertifikat",
         ttsLang: "de-DE",
         sections: [
-          { skill: "Lesen & Grammatik", focus: "Leitura de textos, conectores e estruturas essenciais" },
-          { skill: "Hören & Schreiben", focus: "Compreensão auditiva e redação estruturada" },
-          { skill: "Sprechen & Prüfung", focus: "Expressão oral, argumentação e simulado de prova" }
+          { skill: "Lesen & Hören", focus: "Leitura e escuta da prova" },
+          { skill: "Schreiben & Sprechen", focus: "Redação e fala da prova" }
         ]
       },
       en: {
@@ -698,9 +699,8 @@
         examName: "TOEFL",
         ttsLang: "en-US",
         sections: [
-          { skill: "Reading & Vocabulary", focus: "Leitura acadêmica, inferência e vocabulário-chave" },
-          { skill: "Listening & Integrated Tasks", focus: "Compreensão de aulas/diálogos e síntese de ideias" },
-          { skill: "Speaking & Writing", focus: "Resposta oral estruturada e redação do exame" }
+          { skill: "Reading & Listening", focus: "Leitura e escuta acadêmica da prova" },
+          { skill: "Speaking & Writing", focus: "Resposta oral e redação da prova" }
         ]
       },
       es: {
@@ -708,9 +708,8 @@
         examName: "DELE",
         ttsLang: "es-ES",
         sections: [
-          { skill: "Comprensión de lectura", focus: "Leitura, conectores e uso da língua" },
-          { skill: "Comprensión auditiva & Expresión escrita", focus: "Escuta e produção escrita no padrão DELE" },
-          { skill: "Expresión e interacción orales", focus: "Diálogo, monólogo e simulação de prova" }
+          { skill: "Lectura & Audición", focus: "Leitura e compreensão auditiva da prova" },
+          { skill: "Expresión Escrita & Oral", focus: "Escrita e interação oral da prova" }
         ]
       },
       fr: {
@@ -718,9 +717,8 @@
         examName: "DELF / DALF",
         ttsLang: "fr-FR",
         sections: [
-          { skill: "Compréhension écrite", focus: "Leitura, gramática e vocabulário contextualizado" },
-          { skill: "Compréhension orale & Production écrite", focus: "Escuta e redação formal/argumentativa" },
-          { skill: "Production orale", focus: "Exposição oral, debate e preparação para a banca" }
+          { skill: "Compréhension Écrite & Orale", focus: "Leitura e compreensão oral da prova" },
+          { skill: "Production Écrite & Orale", focus: "Redação e produção oral da prova" }
         ]
       },
       it: {
@@ -728,9 +726,8 @@
         examName: "CILS / CELI",
         ttsLang: "it-IT",
         sections: [
-          { skill: "Comprensione della lettura", focus: "Leitura, strutture grammaticali e lessico" },
-          { skill: "Ascolto & Produzione scritta", focus: "Compreensão auditiva e scrittura guidata/libera" },
-          { skill: "Produzione orale", focus: "Interazione orale e simulazione d'esame" }
+          { skill: "Lettura & Ascolto", focus: "Leitura e escuta da prova" },
+          { skill: "Produzione Scritta & Orale", focus: "Escrita e fala da prova" }
         ]
       }
     };
@@ -858,11 +855,12 @@
       const cfg = EXAM_CONFIG[langId] || EXAM_CONFIG.de;
       const list = [];
       CEFR_LEVELS.forEach((lvl) => {
+        const grammarScope = LEVEL_GRAMMAR[lvl];
         cfg.sections.forEach((sec, idx) => {
           list.push({
             id: `${langId}-${lvl}-${idx + 1}`,
             level: lvl,
-            title: `${cfg.examName} ${lvl} · ${sec.skill} — ${sec.focus}`,
+            title: `${cfg.examName} ${lvl} · ${sec.skill} (${sec.focus}) — O que saber: ${grammarScope}`,
             kind: cfg.examName,
             completed: false
           });
@@ -922,7 +920,7 @@
         chatHistory: [
           {
             role: "ai",
-            text: "Olá! Sou o teu Tutor IA do LinguaPath. Agora tens também a aba Exercícios para praticar e enviar erros direto para o Caderno de Erros."
+            text: "Olá! Sou o teu Tutor IA do LinguaPath. Na trilha de exames agora aparece exatamente o que saber por nível."
           }
         ],
         profiles: {
@@ -1082,7 +1080,7 @@
           <div class="list-item">
             <div>
               <span class="badge ${m.level.startsWith("C") ? "badge-orange" : ""}">${m.kind} · ${m.level}</span>
-              <strong style="margin-left:8px;">${escapeHtml(m.title)}</strong>
+              <div style="margin-top:5px;font-weight:600;line-height:1.4;">${escapeHtml(m.title)}</div>
             </div>
             <button class="btn ${m.completed ? "btn-soft" : "btn-primary"}" style="padding:6px 12px;" onclick="toggleModule('${m.id}')" type="button">
               ${m.completed ? "Concluído" : "Marcar"}
@@ -1340,7 +1338,7 @@
           text:
             `[Modo Tutor Offline · ${cfg.examName} · ${cfg.langName} ${level}]\n` +
             `Sobre "${trimmed}":\n\n` +
-            `1. Foco no ${cfg.examName} (${level}): Revise estruturas recorrentes nas provas, conectores e regência.\n` +
+            `1. O que saber em ${level}: ${LEVEL_GRAMMAR[level]}.\n` +
             `2. Prática ativa: Escreva uma frase curta usando o vocabulário novo e leia em voz alta.\n` +
             `3. IA completa: Cole uma chave do Google Gemini acima para respostas generativas ilimitadas e geração automática de cartões.`
         });
