@@ -405,7 +405,7 @@
   <div class="app-shell">
     <header class="hero">
       <div>
-        <h1>LinguaPath ✨</h1>
+        <h1>LinguaPath</h1>
         <p>Trilha CEFR (A1–C2), Flashcards infinitos e Tutor de IA</p>
       </div>
       <div class="hero-controls">
@@ -429,10 +429,10 @@
     </header>
 
     <nav class="tabs" role="tablist">
-      <button class="tab-btn active" data-tab="dashboard" type="button">Painel & Pomodoro</button>
-      <button class="tab-btn" data-tab="flashcards" type="button">Flashcards & Expansão</button>
+      <button class="tab-btn active" data-tab="dashboard" type="button">Painel &amp; Pomodoro</button>
+      <button class="tab-btn" data-tab="flashcards" type="button">Flashcards &amp; Expansão</button>
       <button class="tab-btn" data-tab="ai" type="button">Tutor IA</button>
-      <button class="tab-btn" data-tab="roadmap" type="button">Trilha CEFR & Exames</button>
+      <button class="tab-btn" data-tab="roadmap" type="button">Trilha CEFR &amp; Exames</button>
       <button class="tab-btn" data-tab="errors" type="button">Caderno de Erros</button>
       <button class="tab-btn" data-tab="backup" type="button">Backup</button>
     </nav>
@@ -453,7 +453,7 @@
           </div>
         </div>
         <div class="card">
-          <div class="stat-sub">Módulos & Baralho</div>
+          <div class="stat-sub">Módulos &amp; Baralho</div>
           <div class="stat-value" id="completedModulesStat">0 / 18</div>
           <div class="stat-sub" id="activeProfileSummary">Alemão · Nível A1 · 0 cartões revisados</div>
         </div>
@@ -494,7 +494,7 @@
           <h3>Revisão Espaçada (SRS)</h3>
           <div style="display:flex; flex-wrap:wrap; gap:8px;">
             <button class="btn btn-orange" id="generateMoreCardsBtn" type="button">+10 Palavras Novas</button>
-            <button class="btn btn-soft" id="aiGenerateCardsBtn" type="button">Gerar com IA ✨</button>
+            <button class="btn btn-soft" id="aiGenerateCardsBtn" type="button">Gerar com IA</button>
           </div>
         </div>
         <div class="cefr-pills" id="fcLevelPills"></div>
@@ -542,7 +542,7 @@
 
     <section id="ai" class="panel">
       <div class="card">
-        <h3>Tutor de Idiomas com IA ✨</h3>
+        <h3>Tutor de Idiomas com IA</h3>
         <p class="stat-sub" style="margin-bottom:10px;">
           Peça explicações gramaticais, frases de exemplo, correção de textos ou novos pacotes de vocabulário. Funciona no modo inteligente integrado ou conectado à sua chave de API do <strong>Google Gemini</strong>.
         </p>
@@ -565,7 +565,7 @@
 
     <section id="roadmap" class="panel">
       <div class="card">
-        <h3>Trilha CEFR (A1–C2) & Preparação para Exames</h3>
+        <h3>Trilha CEFR (A1–C2) &amp; Preparação para Exames</h3>
         <div class="cefr-pills" id="cefrFilterPills"></div>
         <div id="modulesList"></div>
       </div>
@@ -573,7 +573,7 @@
 
     <section id="errors" class="panel">
       <div class="card">
-        <h3>Caderno de Erros & Revisão</h3>
+        <h3>Caderno de Erros &amp; Revisão</h3>
         <div class="form-row">
           <input type="text" id="errTopicInput" placeholder="Tema (ex.: casos, preposições, falso cognato)" />
           <input type="text" id="errDetailInput" placeholder="O que errou e como corrigir" />
@@ -1066,7 +1066,7 @@
             data?.candidates?.[0]?.content?.parts?.[0]?.text ||
             "Não foi possível obter resposta da API. Verifique a chave ou tente novamente.";
           state.chatHistory.push({ role: "ai", text: reply });
-        } catch (err) {
+        } catch {
           state.chatHistory.push({
             role: "ai",
             text: "Erro de ligação ao contactar a API. Verifique a sua internet ou chave Gemini."
@@ -1152,7 +1152,7 @@
         alert("Erro ao gerar cartões com a IA. Verifique a ligação ou chave API.");
       } finally {
         btn.disabled = false;
-        btn.textContent = "Gerar com IA ✨";
+        btn.textContent = "Gerar com IA";
       }
     }
 
